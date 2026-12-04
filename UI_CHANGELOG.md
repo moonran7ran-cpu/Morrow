@@ -79,3 +79,11 @@ Memory was reworked after inspecting the live `rai-shared-memory` Supabase proje
 - Three-dot menu now includes `查找 / 时光` and `Todos` alongside New chat / History / 书签 / Settings.
 - Preview and Moments are presented as one logical finder with `本次对话` / `所有聊天 · 时光` switching.
 - Existing Preview/Moments backend and navigation logic is reused; no duplicate search implementation was added.
+
+## IA v1.7 — add phone-call audio archive to 声音
+
+- Split `声音与一起` into separate `声音` and `一起` groups.
+- `声音` now contains Voice Letter plus a placeholder for `通话`.
+- Reviewed production A before defining the entry: A currently has 33 call sessions, 17 retained recordings and 336 call transcript messages.
+- B's future call archive should preserve A's proven model: call session metadata, original messages via `surface=call` + `call_id`, continuous filesystem audio, and a detail view combining player + original transcript.
+- No fake B call backend/player was added in IA Lab.

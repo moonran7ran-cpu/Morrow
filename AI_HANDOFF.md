@@ -94,3 +94,7 @@ Future autonomy direction, if pursued: a distinct autonomous Wake mechanism (“
 ## IA v1.6 — compact Chat header
 
 Mobile Chat topbar keeps only Home + three-dot menu. Todo and Preview are menu actions, not permanent topbar icons. Preview + Moments are presented as one logical `查找 / 时光` feature with two tabs while reusing their existing implementations.
+
+## IA v1.7 — voice surfaces
+
+More → 声音 now owns `Voice Letter` and `通话`. The call archive must reuse production A's proven contract: one call session + call-surface messages + filesystem continuous audio, with Calls list and Call Detail (audio player + original transcript). Do not fake call data in UI Lab. Together has its own separate group.

@@ -111,3 +111,30 @@ The three-dot menu owns: New chat / History / 查找·时光 / Todos / 书签 / 
 - 所有聊天 · 时光: cross-conversation search, calendar/day review, aggregate counts and chat images.
 
 Reuse the existing Preview and Moments implementations. Do not duplicate their data logic just to make the UI look unified.
+
+## Calls archive under More → 声音 — IA v1.7
+
+`声音` contains two different surfaces:
+
+- Voice Letter: short voice-message / voice-letter content.
+- 通话: complete phone-call archive with a continuous recording and the original call transcript.
+
+The phone archive should follow the already-validated production A contract instead of inventing a new model:
+
+- one call = one `call_sessions` row for call metadata;
+- transcript truth stays in the existing `messages` table, distinguished by `surface = 'call'` + `call_id`; do not create a duplicate call-turn transcript table;
+- continuous recording is a filesystem asset, with path/mime/bytes metadata on the call session; do not store the audio as a SQLite/Supabase BLOB;
+- Calls list shows date / duration / preview / state;
+- Call Detail shows the continuous audio player and every user/assistant turn with timestamps;
+- allow “delete recording only” while keeping transcript, and “delete whole call” when explicitly requested.
+
+Production A inspection on 2026-12-04 found 33 call sessions, 17 with retained continuous recordings, and 336 call-surface messages. This is a working source architecture, not a mock.
+
+Reuse classification for B:
+
+- Call archive information model and deletion semantics: **可原样复用**.
+- Calls / Call Detail UX concept: **最小改动复用** into Morrow visual language.
+- A's Node backend modules (`call-archive-*`, `call-recording-store`): **需要 Adapter / port** because B's backend stack is different; do not copy Node runtime code blindly.
+- B IA currently exposes only the correct placeholder entry; no fake call data or fake player until the real adapter exists.
+
+Calls are a source-life archive, not a primary Memory room. Important call content may later produce Recent / Memory / Episode material, but the original recording + transcript stays under More → 声音 → 通话.
