@@ -87,3 +87,11 @@ Memory was reworked after inspecting the live `rai-shared-memory` Supabase proje
 - Reviewed production A before defining the entry: A currently has 33 call sessions, 17 retained recordings and 336 call transcript messages.
 - B's future call archive should preserve A's proven model: call session metadata, original messages via `surface=call` + `call_id`, continuous filesystem audio, and a detail view combining player + original transcript.
 - No fake B call backend/player was added in IA Lab.
+
+## IA v1.8 — unify favorite voices under one entry
+
+- Renamed the visible Voice Letter entry to `声音收藏`.
+- Defined `声音收藏` as one future chronological archive containing both favorite Chat voice messages and Voice Letters.
+- Underlying data stays separate: A-style chat voice attachment metadata vs Morrow voice artifacts.
+- Current UI Lab still opens the real Morrow Voice view only; no fake chat-voice rows were added.
+- More → 声音 now has exactly two user-facing entries: 声音收藏 / 通话.

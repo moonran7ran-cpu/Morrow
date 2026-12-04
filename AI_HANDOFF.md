@@ -98,3 +98,7 @@ Mobile Chat topbar keeps only Home + three-dot menu. Todo and Preview are menu a
 ## IA v1.7 — voice surfaces
 
 More → 声音 now owns `Voice Letter` and `通话`. The call archive must reuse production A's proven contract: one call session + call-surface messages + filesystem continuous audio, with Calls list and Call Detail (audio player + original transcript). Do not fake call data in UI Lab. Together has its own separate group.
+
+## IA v1.8 — unified 声音收藏
+
+More → 声音 has only `声音收藏` and `通话`. `声音收藏` is one UI archive over two distinct sources: Morrow Voice Letter artifacts and A-style favorite Chat voice attachments. Keep the stores separate; use source badges and a thin aggregation layer later. In UI Lab, the entry currently opens the existing Morrow Voice drawer only—do not fabricate chat voice favorites before the Adapter exists.

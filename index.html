@@ -3256,7 +3256,7 @@
     </style>
     <!-- UI Lab only: detached mock API -->
   <script src="/mock-api.js?v=memoryfix1"></script>
-  <link rel="stylesheet" href="/ia-v1.css?v=ia17">
+  <link rel="stylesheet" href="/ia-v1.css?v=ia18">
 </head>
 <body>
 
@@ -3846,7 +3846,7 @@
           <button class="ia-more-item" type="button" data-more-view="night" data-more-mode="alarm"><strong>Alarm</strong><span>未来要发生的提醒与行动；完成以后，重要的事再进入 Recent 或其他记忆层。</span></button>
         </div></section>
         <section class="ia-more-group"><h2>声音</h2><div class="ia-more-list">
-          <button class="ia-more-item" type="button" data-more-view="night" data-more-mode="voice"><strong>Voice Letter</strong><span>平时留下的一小段声音、声音信和语音类内容。</span></button>
+          <button class="ia-more-item" type="button" data-more-view="night" data-more-mode="voice"><strong>声音收藏</strong><span>统一收好喜欢的声音：Chat 里收藏的语音条 + 声音信。当前样板房先复用 Morrow Voice Letter 外壳，正式接入后按来源标注，不合并底层数据。</span></button>
           <div class="ia-more-item pending"><strong>通话</strong><span>电话档案：整通连续录音 + 逐句原话 + 时间点。沿用正式 A 已验证的 Calls / Call Detail 结构，B 只先留正确入口。</span></div>
         </div></section>
         <section class="ia-more-group"><h2>一起</h2><div class="ia-more-list">
@@ -11088,7 +11088,7 @@ addEventListener("pointerdown",markNookActivity,{passive:true});
 addEventListener("keydown",markNookActivity,{passive:true});
 addEventListener("visibilitychange",()=>{if(!document.hidden)markNookActivity();});
 </script>
-<script src="/ia-v1.js?v=ia17"></script>
+<script src="/ia-v1.js?v=ia18"></script>
 <script>
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.addEventListener('message',event=>{

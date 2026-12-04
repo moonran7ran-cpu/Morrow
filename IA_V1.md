@@ -138,3 +138,37 @@ Reuse classification for B:
 - B IA currently exposes only the correct placeholder entry; no fake call data or fake player until the real adapter exists.
 
 Calls are a source-life archive, not a primary Memory room. Important call content may later produce Recent / Memory / Episode material, but the original recording + transcript stays under More → 声音 → 通话.
+
+## Unified sound archive — IA v1.8
+
+More → 声音 exposes only two user-facing destinations:
+
+- 声音收藏
+- 通话
+
+### 声音收藏
+
+This is one human-facing archive for two different canonical source types:
+
+1. Chat 语音条收藏
+   - Source model proven in production A: audio remains a normal `message_attachments` row attached to its original chat message.
+   - Voice-specific metadata lives in `voice_message_meta` (transcript, subtitle, language, voice/model, favorite state).
+   - Favorite items retain the original `message_id` + `conversation_id`, so a future UI can offer “回到当时”.
+
+2. Voice Letter / 声音信
+   - Source model already exists in Morrow as voice artifacts with its own playback / transcript / favorite behavior.
+   - Keep that source intact.
+
+The UI may render both in one chronological archive and label each item by source type (`语音条` / `声音信`). Do **not** merge their underlying stores or copy one into the other just to unify the page.
+
+Reuse classification:
+- Morrow Voice Letter source + player: **可原样复用**.
+- Production A chat voice favorite information model: **可原样复用** conceptually.
+- Bringing A-style chat voice favorites into B's backend: **需要 Adapter**.
+- Unified chronological sound-archive UI: **最小改动复用 / 新增薄 UI 聚合层**.
+
+Current UI Lab behavior: the `声音收藏` entry reuses the existing Morrow Voice view only. It must not show fake chat-voice favorite rows until the real Adapter exists.
+
+### 通话
+
+Keep the IA v1.7 contract: call session + original call messages + filesystem continuous recording, rendered together in Call Detail.
