@@ -102,3 +102,7 @@ More → 声音 now owns `Voice Letter` and `通话`. The call archive must reus
 ## IA v1.8 — unified 声音收藏
 
 More → 声音 has only `声音收藏` and `通话`. `声音收藏` is one UI archive over two distinct sources: Morrow Voice Letter artifacts and A-style favorite Chat voice attachments. Keep the stores separate; use source badges and a thin aggregation layer later. In UI Lab, the entry currently opens the existing Morrow Voice drawer only—do not fabricate chat voice favorites before the Adapter exists.
+
+## IA v1.9 — one Sound room, tabs inside
+
+Do not place separate `声音收藏` and `通话` cards in More. More owns one `声音档案` card. Inside that second-level page, use sibling tabs `声音收藏` / `通话记录`. Only a specific call may open third-level Call Detail. This mirrors the compact pattern already proven in production A and prevents More from becoming a feature dump.

@@ -172,3 +172,17 @@ Current UI Lab behavior: the `声音收藏` entry reuses the existing Morrow Voi
 ### 通话
 
 Keep the IA v1.7 contract: call session + original call messages + filesystem continuous recording, rendered together in Call Detail.
+
+## Sound archive navigation — IA v1.9
+
+Production A was reviewed as the reference for page depth. Its temporary but effective pattern is: one Calls archive page with two tabs (`通话记录` / `语音收藏`), and only a selected call opens a deeper Call Detail page.
+
+B follows the same information architecture to keep More compact:
+
+- More shows one card: `声音档案`.
+- The second-level Sound Archive page contains two tabs: `声音收藏` / `通话记录`.
+- Tabs are sibling views inside the same page; they do not add another navigation level.
+- Only an individual call opens a third-level detail page.
+- Individual favorite voice items should normally expand/play in place or return to original chat, rather than creating unnecessary extra page depth.
+
+Current UI Lab: `声音收藏` reuses Morrow's real Voice drawer; `通话记录` is an honest placeholder until the A-style call Adapter is implemented.

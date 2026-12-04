@@ -95,3 +95,11 @@ Memory was reworked after inspecting the live `rai-shared-memory` Supabase proje
 - Underlying data stays separate: A-style chat voice attachment metadata vs Morrow voice artifacts.
 - Current UI Lab still opens the real Morrow Voice view only; no fake chat-voice rows were added.
 - More → 声音 now has exactly two user-facing entries: 声音收藏 / 通话.
+
+## IA v1.9 — collapse sound features into one second-level room
+
+- Replaced two More entries (`声音收藏`, `通话`) with one `声音档案` entry.
+- Added in-page tabs: `声音收藏` / `通话记录`.
+- Voice tab reuses the existing Morrow Voice drawer.
+- Calls tab is an explicit placeholder until the real call archive Adapter exists.
+- This follows production A's compact archive pattern and keeps More from growing one card per sound subtype.

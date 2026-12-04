@@ -3256,7 +3256,7 @@
     </style>
     <!-- UI Lab only: detached mock API -->
   <script src="/mock-api.js?v=memoryfix1"></script>
-  <link rel="stylesheet" href="/ia-v1.css?v=ia18">
+  <link rel="stylesheet" href="/ia-v1.css?v=ia19">
 </head>
 <body>
 
@@ -3763,6 +3763,15 @@
             <div class="tidy-list" id="tidySummaryList"></div>
           </div>
           <div class="tidy-panel tidy-artifact-panel" id="tidyArtifactPanel" hidden>
+            <div class="ia-voice-archive-tabs" id="iaVoiceArchiveTabs" hidden role="tablist" aria-label="声音档案">
+              <button type="button" class="on" data-ia-voice-archive-tab="voices" role="tab" aria-selected="true">声音收藏</button>
+              <button type="button" data-ia-voice-archive-tab="calls" role="tab" aria-selected="false">通话记录</button>
+            </div>
+            <div class="ia-voice-calls-placeholder" id="iaVoiceCallsPlaceholder" hidden>
+              <strong>通话记录</strong>
+              <span>正式接入时沿用 A 的 Calls：日期 / 时长 / preview；点一通再进入 Call Detail，看连续录音和逐句原话。</span>
+              <small>当前 UI Lab 只定入口与层级，不伪造 B 尚未接入的电话数据。</small>
+            </div>
             <div class="tidy-artifact-empty" id="tidyArtifactEmpty"><div class="tidy-artifact-sketch" aria-hidden="true"></div><strong>drawer</strong><span>抽屉还是空的。以后收好的声音信和其他小东西，会安静放在这里。</span></div>
             <div class="tidy-artifact-list" id="tidyArtifactList" hidden></div>
           </div>
@@ -3846,8 +3855,7 @@
           <button class="ia-more-item" type="button" data-more-view="night" data-more-mode="alarm"><strong>Alarm</strong><span>未来要发生的提醒与行动；完成以后，重要的事再进入 Recent 或其他记忆层。</span></button>
         </div></section>
         <section class="ia-more-group"><h2>声音</h2><div class="ia-more-list">
-          <button class="ia-more-item" type="button" data-more-view="night" data-more-mode="voice"><strong>声音收藏</strong><span>统一收好喜欢的声音：Chat 里收藏的语音条 + 声音信。当前样板房先复用 Morrow Voice Letter 外壳，正式接入后按来源标注，不合并底层数据。</span></button>
-          <div class="ia-more-item pending"><strong>通话</strong><span>电话档案：整通连续录音 + 逐句原话 + 时间点。沿用正式 A 已验证的 Calls / Call Detail 结构，B 只先留正确入口。</span></div>
+          <button class="ia-more-item" type="button" data-more-view="night" data-more-mode="voice"><strong>声音档案</strong><span>进去后在「声音收藏 / 通话记录」之间切换。收藏语音、声音信和完整电话都收在同一个声音房间里，不让 More 越堆越满。</span></button>
         </div></section>
         <section class="ia-more-group"><h2>一起</h2><div class="ia-more-list">
           <button class="ia-more-item" type="button" data-more-view="night" data-more-mode="together"><strong>Together</strong><span>一起听、一起做的同步体验。</span></button>
@@ -8938,7 +8946,7 @@ async function loadNight(mode=tidyMode){
   syncMainNavigationSelection("night");
   if(tidyMode!=="keepsake")resetKeepsakeSearch();
   localStorage.setItem("tidyMode",tidyMode);
-  const titles={summary:"abstract",footprint:"footprint",tool:"tool",voice:"voice",alarm:"alarm",keepsake:"keepsake",together:"together"};
+  const titles={summary:"abstract",footprint:"footprint",tool:"tool",voice:"声音档案",alarm:"alarm",keepsake:"keepsake",together:"together"};
   $("#tidyModeTitle").textContent=titles[tidyMode];
   const drawerMode=tidyMode==="voice"||tidyMode==="alarm"||tidyMode==="keepsake",artifactMode=drawerMode||tidyMode==="together";
   $("#tidyModeMark").textContent=tidyMode==="footprint"?"private room":drawerMode?"private drawer":"archive cabinet";
@@ -11088,7 +11096,7 @@ addEventListener("pointerdown",markNookActivity,{passive:true});
 addEventListener("keydown",markNookActivity,{passive:true});
 addEventListener("visibilitychange",()=>{if(!document.hidden)markNookActivity();});
 </script>
-<script src="/ia-v1.js?v=ia18"></script>
+<script src="/ia-v1.js?v=ia19"></script>
 <script>
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.addEventListener('message',event=>{

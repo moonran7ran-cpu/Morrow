@@ -139,8 +139,40 @@
 
   function initChatDrawer(){}
 
+  function initVoiceArchive(){
+    const tabs=$ia('#iaVoiceArchiveTabs'),placeholder=$ia('#iaVoiceCallsPlaceholder');
+    const list=$ia('#tidyArtifactList'),empty=$ia('#tidyArtifactEmpty'),title=$ia('#tidyModeTitle');
+    if(!tabs||!placeholder||!list||!empty||!title)return;
+    let current='voices';
+    const setTab=(tab,{reload=true}={})=>{
+      current=tab==='calls'?'calls':'voices';
+      $$ia('[data-ia-voice-archive-tab]',tabs).forEach(button=>{
+        const on=button.dataset.iaVoiceArchiveTab===current;
+        button.classList.toggle('on',on);button.setAttribute('aria-selected',String(on));
+      });
+      placeholder.hidden=current!=='calls';
+      if(current==='calls'){
+        list.hidden=true;empty.hidden=true;
+      }else if(reload){
+        try{if(typeof loadVoiceDrawer==='function')void loadVoiceDrawer();}catch{}
+      }
+    };
+    const sync=()=>{
+      const isVoice=['voice','声音档案'].includes(String(title.textContent||'').trim());
+      tabs.hidden=!isVoice;
+      if(!isVoice){placeholder.hidden=true;return;}
+      setTab(current,{reload:current==='voices'});
+    };
+    tabs.addEventListener('click',event=>{
+      const button=event.target.closest('[data-ia-voice-archive-tab]');if(!button)return;
+      setTab(button.dataset.iaVoiceArchiveTab);
+    });
+    new MutationObserver(sync).observe(title,{childList:true,characterData:true,subtree:true});
+    sync();
+  }
+
   function init(){
-    ensureMemoryShell();initBottomNav();initMore();initChatDrawer();localClock();setInterval(localClock,30000);
+    ensureMemoryShell();initBottomNav();initMore();initChatDrawer();initVoiceArchive();localClock();setInterval(localClock,30000);
     const active=$ia('.view.active')?.id?.replace('view-','')||'home';window.syncIaShell(active);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
