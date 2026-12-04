@@ -3256,7 +3256,7 @@
     </style>
     <!-- UI Lab only: detached mock API -->
   <script src="/mock-api.js?v=memoryfix1"></script>
-  <link rel="stylesheet" href="/ia-v1.css?v=ia15">
+  <link rel="stylesheet" href="/ia-v1.css?v=ia16">
 </head>
 <body>
 
@@ -3468,11 +3468,11 @@
           </div>
         </div>
         <div class="chat-actions-pill">
-          <button class="icon-btn todo-toggle" id="todoBtn" type="button" aria-label="Todos" aria-controls="todoPanel" aria-expanded="false">
+          <button class="icon-btn todo-toggle ia-chat-top-hidden" id="todoBtn" type="button" aria-label="Todos" aria-controls="todoPanel" aria-expanded="false">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></svg><span class="todo-count" id="todoCount" hidden></span>
           </button>
           <div class="chat-preview-menu">
-          <button class="icon-btn" id="previewBtn" aria-label="消息预览">
+          <button class="icon-btn ia-chat-top-hidden" id="previewBtn" aria-label="消息预览">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round">
               <circle cx="4" cy="6" r="1.3" fill="currentColor" stroke="none"/><path d="M9 6h11"/>
               <circle cx="4" cy="12" r="1.3" fill="currentColor" stroke="none"/><path d="M9 12h11"/>
@@ -4848,7 +4848,8 @@
   <div class="drawer-mask" id="prevMask"></div>
   <div class="drawer" id="prevDrawer">
     <div class="d-head">
-      <div class="t"><span>preview<span class="prev-count" id="prevCount">0</span></span><button class="x" id="prevClose">×</button></div>
+      <div class="t"><span>查找 <span class="prev-count" id="prevCount">0</span></span><button class="x" id="prevClose">×</button></div>
+      <div class="chat-finder-tabs"><button class="on" type="button">本次对话</button><button id="finderToMoments" type="button">所有聊天 · 时光</button></div>
       <input class="d-search" id="prevSearch" placeholder="搜索这段对话…">
     </div>
     <div class="d-body" id="prevBody"></div>
@@ -4870,7 +4871,8 @@
   <div class="drawer-mask" id="momentsMask"></div>
   <div class="drawer moments-drawer" id="momentsDrawer">
     <div class="d-head moments-drawer-head">
-      <div class="t"><span>moments <small>all our days</small></span><button class="x" id="momentsClose">×</button></div>
+      <div class="t"><span>查找 <small>all our days</small></span><button class="x" id="momentsClose">×</button></div>
+      <div class="chat-finder-tabs"><button id="finderToPreview" type="button">本次对话</button><button class="on" type="button">所有聊天 · 时光</button></div>
       <label class="moments-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.2 4.2"/></svg><input id="momentsSearch" type="search" maxlength="100" placeholder="在所有聊天里找一句话…" autocomplete="off"></label>
     </div>
     <div class="d-body moments-drawer-body">
@@ -8270,6 +8272,20 @@ async function searchMoments(query){const q=query.trim(),overview=$("#momentsOve
 function openMoments(){MOMENTS_DATE=localDateKey(new Date());MOMENTS_MONTH=MOMENTS_DATE.slice(0,7);momentsSearchEpoch++;$("#momentsSearch").value="";$("#momentsOverview").hidden=false;$("#momentsResults").hidden=true;$("#momentsResults").replaceChildren();$("#momentsDrawer").classList.add("on");$("#momentsMask").classList.add("on");pushChatDrawerRoute("moments");loadMoments();}
 function hideMoments(){$("#momentsDrawer").classList.remove("on");$("#momentsMask").classList.remove("on");}
 function closeMoments(){closeChatDrawerRoute("moments",hideMoments);}
+function switchFinderDrawer(target){
+  const route=currentAppRoute();
+  if(target==="moments"){
+    hidePreview();
+    if(route?.drawer==="preview")history.replaceState({...route,drawer:"moments"},"");
+    openMoments();
+  }else{
+    hideMoments();
+    if(route?.drawer==="moments")history.replaceState({...route,drawer:"preview"},"");
+    openPreview();
+  }
+}
+$("#finderToMoments").onclick=()=>switchFinderDrawer("moments");
+$("#finderToPreview").onclick=()=>switchFinderDrawer("preview");
 $("#momentsClose").onclick=closeMoments;$("#momentsMask").onclick=closeMoments;
 $("#momentsPrev").onclick=()=>shiftMomentsMonth(-1);$("#momentsNext").onclick=()=>shiftMomentsMonth(1);$("#momentsMonth").onclick=()=>{MOMENTS_DATE="";loadMoments();};
 $("#momentsSearch").oninput=e=>{clearTimeout(momentsSearchTimer);const value=e.target.value;if(!value.trim()){searchMoments("");return;}momentsSearchTimer=setTimeout(()=>searchMoments(value),220);};
@@ -8299,7 +8315,8 @@ $("#menuBtn").onclick=(e)=>{e.stopPropagation();
     b.onclick=()=>{closeMenu();fn();};return b;};
   menuPop.appendChild(mk("new chat",'<path d="M12 5v14M5 12h14"/>',newChat));
   menuPop.appendChild(mk("history",'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',openHistory));
-  menuPop.appendChild(mk("moments",'<path d="M4 18c3-7 6-9 8-9s3 4 5 4 2-3 3-6"/><circle cx="5" cy="6" r="1.4"/>',openMoments));
+  menuPop.appendChild(mk("查找 / 时光",'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/>',openPreview));
+  menuPop.appendChild(mk("Todos",'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/>',openTodos));
   menuPop.appendChild(mk("书签",'<path d="M7 4.5h10v15l-5-3-5 3z"/>',openFav));
   menuPop.appendChild(mk("settings",'<path d="M12 2.8l7.8 4.6v9.2L12 21.2l-7.8-4.6V7.4z"/><circle cx="12" cy="12" r="3.1"/>',openChatSettings));
   $(".chat-topbar").appendChild(menuPop);
@@ -11068,7 +11085,7 @@ addEventListener("pointerdown",markNookActivity,{passive:true});
 addEventListener("keydown",markNookActivity,{passive:true});
 addEventListener("visibilitychange",()=>{if(!document.hidden)markNookActivity();});
 </script>
-<script src="/ia-v1.js?v=ia15"></script>
+<script src="/ia-v1.js?v=ia16"></script>
 <script>
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.addEventListener('message',event=>{

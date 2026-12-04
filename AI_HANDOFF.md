@@ -90,3 +90,7 @@ More now follows active-life modules: 身体 (Tide), 提醒 (Alarm), 声音与�
 Do not continue the existing proactive-message / heart-tide scheduler as the future companion autonomy design. It is hidden from the future-facing UI Lab and should be treated as legacy/rollback-only behavior until an explicit migration decision is made.
 
 Future autonomy direction, if pursued: a distinct autonomous Wake mechanism (“自己醒”), designed separately from the old scheduled proactive system. Desire/emotion modeling is explicitly deferred; do not invent or implement it yet.
+
+## IA v1.6 — compact Chat header
+
+Mobile Chat topbar keeps only Home + three-dot menu. Todo and Preview are menu actions, not permanent topbar icons. Preview + Moments are presented as one logical `查找 / 时光` feature with two tabs while reusing their existing implementations.

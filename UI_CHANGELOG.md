@@ -71,3 +71,11 @@ Memory was reworked after inspecting the live `rai-shared-memory` Supabase proje
 - Kept backend code untouched for rollback/reference; this is an IA decision, not a destructive backend removal.
 - Future autonomy, if built, will be a separate autonomous Wake system (“自己醒”), not an extension of the current scheduler.
 - Desire/emotion system is deferred with no current implementation commitment.
+
+## IA v1.6 — compact Chat header + unified finder
+
+- Removed permanent Todo and Preview icons from the visible Chat topbar.
+- Chat topbar now visually keeps Home + three-dot menu only.
+- Three-dot menu now includes `查找 / 时光` and `Todos` alongside New chat / History / 书签 / Settings.
+- Preview and Moments are presented as one logical finder with `本次对话` / `所有聊天 · 时光` switching.
+- Existing Preview/Moments backend and navigation logic is reused; no duplicate search implementation was added.

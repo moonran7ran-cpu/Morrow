@@ -99,3 +99,15 @@ Future additions can be added only when needed. Developer-only items may later b
 7. Mobile iPhone/iPad is the primary layout target.
 8. Chat must retain as much vertical space as possible.
 9. Visual components may change freely; page responsibility and navigation destinations may not.
+
+## Chat topbar compact rule — IA v1.6
+
+Chat topbar should stay visually quiet on mobile: Home on the left, one three-dot menu on the right. Todo and message preview remain real features but do not occupy permanent topbar icons.
+
+The three-dot menu owns: New chat / History / 查找·时光 / Todos / 书签 / Chat settings.
+
+`查找 / 时光` is one logical feature with two views:
+- 本次对话: current-conversation message preview/search and quick jump.
+- 所有聊天 · 时光: cross-conversation search, calendar/day review, aggregate counts and chat images.
+
+Reuse the existing Preview and Moments implementations. Do not duplicate their data logic just to make the UI look unified.

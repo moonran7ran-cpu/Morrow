@@ -96,3 +96,8 @@ body:not(.in-chat) #chatHomeBtn{display:none;}
 .ia-more-item.pending{opacity:.78;cursor:default;}
 /* IA v1.5: legacy proactive/heart-tide UI is retired from the future-facing shell. */
 #proactiveCard{display:none!important;}
+/* IA v1.6: Chat topbar stays quiet; Todo + finder live in the three-dot menu. */
+.ia-chat-top-hidden{display:none!important;}
+.chat-finder-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 12px;padding:4px;border:1px solid var(--border);border-radius:14px;background:var(--surface-secondary);}
+.chat-finder-tabs button{border:0;background:transparent;color:var(--text-secondary);border-radius:10px;padding:8px 10px;font-size:12px;}
+.chat-finder-tabs button.on{background:var(--surface-raised);color:var(--text-primary);box-shadow:0 2px 8px var(--shadow);}
