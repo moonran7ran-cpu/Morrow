@@ -64,76 +64,65 @@
     const we=$ia('#memoryWePanel'),nook=$ia('#memoryNookPanel'),ombre=$ia('#memoryOmbrePanel');
     if(!view||!shell||!context||!we||!nook||!ombre||$ia('#iaMemoryTabs'))return;
     const tabs=document.createElement('div');tabs.id='iaMemoryTabs';tabs.className='ia-memory-tabs';
-    tabs.innerHTML=`<button type="button" data-ia-memory="overview">记忆</button><button type="button" data-ia-memory="about">关于我们</button><button type="button" data-ia-memory="recall">实验召回</button>`;
+    tabs.innerHTML=`
+      <button type="button" data-ia-memory="overview">记忆</button>
+      <button type="button" data-ia-memory="journey">来时路</button>
+      <button type="button" data-ia-memory-view="diary">日记</button>
+      <button type="button" data-ia-memory-view="notes">信箱</button>
+      <button type="button" data-ia-memory="album">相册</button>
+      <button type="button" data-ia-memory="about">关于我们</button>`;
     context.insertAdjacentElement('afterend',tabs);
+
     const overview=document.createElement('div');overview.id='iaMemoryOverview';overview.className='ia-memory-overview';
     overview.innerHTML=`
-      <div class="ia-memory-status"><strong>正式 Memory 接口还没搬进 B</strong><p>这里先把房间分好，不伪造数据。等 Context / Recall 接入后，真实内容直接落到这些位置。</p></div>
+      <div class="ia-memory-status"><strong>正式 Memory 接口还没搬进 B</strong><p>这里先把房间分好，不伪造数据。正式 Supabase Memory 接入后，真实内容直接落到这些位置。</p></div>
       <div class="ia-memory-domains">
         <div class="ia-memory-domain"><strong>Recent</strong><span>最近需要续接的小事、计划、状态。</span></div>
         <div class="ia-memory-domain"><strong>长期 Memory</strong><span>稳定事实、关系内容和会影响未来选择的理解。</span></div>
-        <div class="ia-memory-domain"><strong>来时路</strong><span>完整事件、转折、第一次与重要共同经历。</span></div>
-        <div class="ia-memory-domain"><strong>Recall</strong><span>这一轮真正被取回并交给模型的记忆。</span></div>
+        <button class="ia-memory-domain ia-domain-button" type="button" id="iaRecallOpen"><strong>Recall</strong><span>查看当前实验召回；以后这里接正式 Recall。</span></button>
       </div>`;
     tabs.insertAdjacentElement('afterend',overview);
+
+    const journey=document.createElement('div');journey.id='iaMemoryJourney';journey.className='ia-memory-overview';journey.hidden=true;
+    journey.innerHTML='<div class="ia-memory-status"><strong>来时路</strong><p>完整事件、第一次、旅行、关系节点和重要转折会住这里。正式 Episode / 来时路接口还没接进 B，所以现在只保留正确的房间，不造假记录。</p></div>';
+    overview.insertAdjacentElement('afterend',journey);
+
+    const album=document.createElement('div');album.id='iaMemoryAlbum';album.className='ia-memory-overview';album.hidden=true;
+    album.innerHTML='<div class="ia-memory-status"><strong>相册</strong><p>这里以后接我们的 Album。Morrow 的 Keepsake 暂时仍保留在 More，不把两种不同的数据硬当成同一个东西。</p></div>';
+    journey.insertAdjacentElement('afterend',album);
+
     we.classList.add('ia-memory-panel');nook.classList.add('ia-memory-panel');ombre.classList.add('ia-memory-panel');
-    const note=document.createElement('div');note.className='ia-experiment-note';note.id='iaRecallNote';note.textContent='这里保留 Morrow / Ombre 原有召回界面作实验工具，不把它当正式 Memory 主库。';
+    const note=document.createElement('div');note.className='ia-experiment-note';note.id='iaRecallNote';note.textContent='当前显示的是 Morrow / Ombre 实验召回界面，只作测试，不是正式 Memory 主库。';
     ombre.insertAdjacentElement('beforebegin',note);
-    $$ia('#iaMemoryTabs button').forEach(button=>button.addEventListener('click',()=>setIaMemorySection(button.dataset.iaMemory)));
+
+    $$ia('#iaMemoryTabs [data-ia-memory]').forEach(button=>button.addEventListener('click',()=>setIaMemorySection(button.dataset.iaMemory)));
+    $$ia('#iaMemoryTabs [data-ia-memory-view]').forEach(button=>button.addEventListener('click',()=>navigate(button.dataset.iaMemoryView)));
+    $ia('#iaRecallOpen')?.addEventListener('click',()=>setIaMemorySection('recall'));
   }
 
   function setIaMemorySection(section){
     ensureMemoryShell();
-    section=['overview','about','recall'].includes(section)?section:'overview';
-    localStorage.setItem('iaMemorySection',section);
-    const overview=$ia('#iaMemoryOverview'),we=$ia('#memoryWePanel'),nook=$ia('#memoryNookPanel'),ombre=$ia('#memoryOmbrePanel'),note=$ia('#iaRecallNote');
-    if(!overview||!we||!nook||!ombre)return;
-    overview.hidden=section!=='overview';
-    we.hidden=true;
-    nook.hidden=section!=='about';
-    ombre.hidden=section!=='recall';
-    if(note)note.hidden=section!=='recall';
+    section=['overview','journey','album','about','recall'].includes(section)?section:'overview';
+    localStorage.setItem('iaMemorySection',section==='recall'?'overview':section);
+    const overview=$ia('#iaMemoryOverview'),journey=$ia('#iaMemoryJourney'),album=$ia('#iaMemoryAlbum');
+    const we=$ia('#memoryWePanel'),nook=$ia('#memoryNookPanel'),ombre=$ia('#memoryOmbrePanel'),note=$ia('#iaRecallNote');
+    if(!overview||!journey||!album||!we||!nook||!ombre)return;
+    overview.hidden=section!=='overview';journey.hidden=section!=='journey';album.hidden=section!=='album';
+    we.hidden=true;nook.hidden=section!=='about';ombre.hidden=section!=='recall';if(note)note.hidden=section!=='recall';
     const title=$ia('#memoryModeTitle');
-    if(title)title.textContent=section==='overview'?'Memory':section==='about'?'About us':'Recall lab';
+    if(title)title.textContent=section==='overview'?'Memory':section==='journey'?'来时路':section==='album'?'相册':section==='about'?'About us':'Recall lab';
     if(section==='about'){
       memoryMode='light';localStorage.setItem('memoryMode','light');
       void loadMemory().finally(()=>{we.hidden=true;nook.hidden=false;ombre.hidden=true;if(note)note.hidden=true;});
     }
     if(section==='recall')void loadOmbreMemory(false);
-    $$ia('#iaMemoryTabs button').forEach(button=>button.classList.toggle('active',button.dataset.iaMemory===section));
+    $$ia('#iaMemoryTabs [data-ia-memory]').forEach(button=>button.classList.toggle('active',button.dataset.iaMemory===section));
+    $$ia('#iaMemoryTabs [data-ia-memory-view]').forEach(button=>button.classList.remove('active'));
   }
 
   window.setIaMemorySection=setIaMemorySection;
 
-  function initChatDrawer(){
-    const nav=$ia('#mainNavPage .main-nav-links');if(!nav||$ia('#iaChatQuickLinks'))return;
-    nav.classList.add('ia-chat-links');
-    const quick=document.createElement('div');quick.id='iaChatQuickLinks';quick.className='ia-chat-quick-links';
-    quick.innerHTML=`
-      <div class="ia-chat-drawer-title">Chat quick drawer</div>
-      <button class="chat-drawer-item" type="button" data-chat-quick="home"><span>回到 Home</span><small>生活首页</small></button>
-      <button class="chat-drawer-item" type="button" data-chat-quick="history"><span>会话</span><small>history</small></button>
-      <button class="chat-drawer-item" type="button" data-chat-quick="saved"><span>收藏</span><small>saved</small></button>
-      <button class="chat-drawer-item" type="button" data-chat-quick="moments"><span>聊天里的日子</span><small>moments</small></button>
-      <button class="chat-drawer-item" type="button" data-chat-quick="chat-settings"><span>聊天设置</span><small>model · think · background</small></button>
-      <button class="chat-drawer-item" type="button" data-chat-quick="more"><span>More</span><small>生活功能</small></button>
-      <button class="chat-drawer-item" type="button" data-chat-quick="settings"><span>Settings</span><small>系统设置</small></button>`;
-    nav.prepend(quick);
-    quick.addEventListener('click',event=>{
-      const button=event.target.closest('[data-chat-quick]');if(!button)return;
-      const action=button.dataset.chatQuick;
-      if(typeof closeMainNavigation==='function')closeMainNavigation();
-      setTimeout(()=>{
-        if(action==='home')navigate('home');
-        else if(action==='more')navigate('more');
-        else if(action==='settings')navigate('settings');
-        else if(action==='history'&&typeof openHistory==='function')void openHistory();
-        else if(action==='saved'&&typeof openFav==='function')void openFav();
-        else if(action==='moments'&&typeof openMoments==='function')openMoments();
-        else if(action==='chat-settings'&&typeof openChatSettings==='function')openChatSettings();
-      },120);
-    });
-  }
+  function initChatDrawer(){}
 
   function init(){
     ensureMemoryShell();initBottomNav();initMore();initChatDrawer();localClock();setInterval(localClock,30000);

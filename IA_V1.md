@@ -1,4 +1,4 @@
-# Frontend IA v1 — architecture contract
+# Frontend IA v1.2 — architecture contract
 
 This file defines the information architecture of the UI Lab. Visual work must preserve these responsibilities unless the owner explicitly changes the architecture.
 
@@ -21,15 +21,20 @@ Contains only things that answer “what is happening now / where do I most like
 Home is not Chat and not a tool dashboard.
 
 ### Memory
-Purpose: memory and continuity.
+Purpose: the human-facing home for things we remember, keep, revisit, and write to each other. The UI may gather different backend stores here without merging their data models.
 
-Daily top layer is deliberately small:
+Top-level Memory rooms:
 
-- Memory overview: Recent / long-term Memory / Episode (“来时路”) / Recall
-- About us: stable user profile + assistant / relationship core
-- Experimental recall: preserves Morrow/Ombre recall UI for testing only
+- 记忆: Recent / long-term Memory / Recall
+- 来时路: complete episodes, firsts, trips, relationship milestones, important turns
+- 日记: reuses Morrow's working Diary / Kept experience; backend remains Journal, not long-term Memory
+- 信箱: reuses Morrow Notes for letters and little notes between us
+- 相册: reserved for our formal Album; do not silently replace it with Morrow Keepsake
+- 关于我们: stable user profile + assistant identity / relationship core
 
-No fake memory-domain buttons. Formal Supabase Memory is not connected in this lab yet.
+Formal Supabase Memory is not connected in this UI Lab yet. Missing stores must show an honest placeholder rather than fake records.
+
+Ombre / Morrow recall remains available as an experimental Recall surface from the 记忆 room; it is not the formal Memory authority.
 
 Prompt is not ordinary Memory; it belongs in Settings / Companion when that grouping is added later.
 
@@ -40,35 +45,40 @@ Purpose: conversation only.
 - Keep real Morrow attachments / image / voice / history behavior; do not invent fake substitutes.
 - Primary bottom navigation is hidden while chatting to preserve vertical space.
 - A dedicated Home button returns to the life landing page.
-- The former global Morrow sidebar is demoted to a Chat quick drawer: Home, history, saved, moments, chat settings, More, Settings.
+- The legacy full-page Morrow global navigation is retired from user interaction.
+- Chat's native three-dot menu owns chat actions: New chat / History / Moments / 书签 / Chat settings.
+- 书签 reuses the existing Favorites implementation and means bookmarks for individual chat messages, not Memory or Keepsake.
 
 ### More
-Purpose: grouped secondary life features and temporary homes for features whose final top-level ownership is not decided.
+Purpose: grouped secondary life tools and temporary homes for features whose final ownership is not decided.
 
-Current groups:
+Current groups include:
 
-- Records & life: Journal/Kept, Notes, Tide, Room/Footprint
+- Life tools: Tide, Room / Footprint
 - Voice & keepsakes: Voice, Keepsake, Together, Alarm
 - Records & tools: Tool, Abstract
+
+Journal and Notes do not belong in More anymore; they live under Memory as 日记 and 信箱.
 
 More may grow, but it must stay grouped. It must not become a flat icon dump or a second Home.
 
 ### Settings
 Purpose: how the application runs.
 
-The existing Morrow Settings functionality is intentionally preserved in IA v1. Do not remove or simplify provider/model, assistant models, TTS, preferences, MCP, toggles, usage, HTTP logs, data/account/backup merely because some items are not used today.
+The existing Morrow Settings functionality is intentionally preserved. Do not remove or simplify provider/model, assistant models, TTS, preferences, MCP, toggles, usage, HTTP logs, data/account/backup merely because some items are not used today.
 
-Future additions can be added only when needed. Developer-only items may later be regrouped under Developer, but IA v1 does not delete them.
+Future additions can be added only when needed. Developer-only items may later be regrouped under Developer, but IA v1.2 does not delete them.
 
 ## Secondary navigation rules
 
-- Journal/Kept → Back returns to More.
+- 日记 / Diary → Back returns to Memory.
+- 信箱 / Notes → Back returns to Memory.
 - Tide → Back returns to More.
-- Notes → Close returns to More.
 - Room / Voice / Alarm / Keepsake / Tool / Abstract / Together → their page menu returns to More.
 - Memory → back/menu returns Home.
 - Settings → back returns Home.
-- Chat → small Home button returns Home; hamburger opens Chat quick drawer only.
+- Chat → Home button returns Home; native three-dot menu handles chat-local actions.
+- The old full-page Morrow navigation has no user-facing entry and must not return through edge swipe or desktop auto-layout.
 
 ## Hard rules for visual redesign
 
@@ -77,7 +87,7 @@ Future additions can be added only when needed. Developer-only items may later b
 3. Do not replace working Morrow functionality with mock-only interactions.
 4. Do not delete existing Morrow Settings functions.
 5. Do not turn More into an ungrouped grid of unrelated buttons.
-6. Memory should have one visible top-level switch only: Memory / About us / Experimental recall.
+6. Memory top-level rooms remain: 记忆 / 来时路 / 日记 / 信箱 / 相册 / 关于我们.
 7. Mobile iPhone/iPad is the primary layout target.
 8. Chat must retain as much vertical space as possible.
 9. Visual components may change freely; page responsibility and navigation destinations may not.

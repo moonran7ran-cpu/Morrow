@@ -70,3 +70,7 @@ Use five stable top-level destinations:
 Before changing layout or styling, read `IA_V1.md`.
 
 From this point forward, visual redesign should treat the information architecture as fixed unless the owner explicitly asks to change it. You may restyle cards, typography, spacing, iconography, animation, responsive layout, and visual hierarchy. Do not add new top-level routes, fake feature buttons, mock model lists, fake calls, fake memory domains, or duplicate working Morrow functions.
+
+## IA v1.2 ownership update
+
+Memory now owns 记忆 / 来时路 / 日记 / 信箱 / 相册 / 关于我们. Journal and Notes must not be moved back into More during visual redesign. The old full-page Morrow navigation is retired. Chat uses its native three-dot menu for New chat / History / Moments / 书签 / Chat settings; do not recreate a second Chat navigation drawer.

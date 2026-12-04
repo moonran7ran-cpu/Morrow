@@ -3256,7 +3256,7 @@
     </style>
     <!-- UI Lab only: detached mock API -->
   <script src="/mock-api.js?v=memoryfix1"></script>
-  <link rel="stylesheet" href="/ia-v1.css?v=memoryfix1">
+  <link rel="stylesheet" href="/ia-v1.css?v=ia12">
 </head>
 <body>
 
@@ -3330,8 +3330,8 @@
         </div>
         <div class="ia-section-title">最近</div>
         <div class="ia-grid ia-mini-row">
-          <button class="ia-mini" type="button" data-ia-go="more"><strong>小纸条</strong><span id="iaHomeNote">读取中…</span></button>
-          <button class="ia-mini" type="button" data-ia-go="more"><strong>Journal</strong><span id="iaHomeDiary">读取中…</span></button>
+          <button class="ia-mini" type="button" data-ia-go="notes"><strong>信箱</strong><span id="iaHomeNote">读取中…</span></button>
+          <button class="ia-mini" type="button" data-ia-go="diary"><strong>日记</strong><span id="iaHomeDiary">读取中…</span></button>
         </div>
         <div class="ia-section-title">我们</div>
         <div class="ia-grid"><section class="ia-card"><h3 id="iaTogether">我们的时间会放在这里。</h3><p>纪念日、主动消息、心潮和真正需要每天看见的生活卡片，以后都从 Home 往这里接，不再塞进 Chat 或 Settings。</p><div class="ia-status-line"><i class="ia-status-dot"></i><span>IA v1 只定房间，不伪造后端能力。</span></div></section></div>
@@ -3396,7 +3396,7 @@
       <div class="diary-noise" aria-hidden="true"></div>
       <div class="diary-feed-panel" id="diaryFeedPanel">
         <header class="diary-head">
-          <button class="diary-head-button diary-back" id="diaryBack" aria-label="返回小窝">
+          <button class="diary-head-button diary-back" id="diaryBack" aria-label="返回 Memory">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 5 8 12l7 7"/></svg>
           </button>
           <div class="diary-wordmark"><div>kept</div><span>anyway</span></div>
@@ -3839,9 +3839,7 @@
     <section class="view" id="view-more">
       <div class="ia-shell-page">
         <header class="ia-page-head"><div><div class="ia-page-kicker">more</div><h1 class="ia-page-title">生活里的其他房间</h1><div class="ia-page-sub">不知道最终放哪的功能先住 More，但必须分组，不让它变成第二个杂物首页。</div></div></header>
-        <section class="ia-more-group"><h2>记录与生活</h2><div class="ia-more-list">
-          <button class="ia-more-item" type="button" data-more-view="diary"><strong>Journal · Kept</strong><span>Morrow 原日记 / 留存记录。</span></button>
-          <button class="ia-more-item" type="button" data-more-view="notes"><strong>Notes</strong><span>留言墙和小纸条。</span></button>
+        <section class="ia-more-group"><h2>生活工具</h2><div class="ia-more-list">
           <button class="ia-more-item" type="button" data-more-view="cycle"><strong>Tide</strong><span>周期、症状和生活记录。</span></button>
           <button class="ia-more-item" type="button" data-more-view="night" data-more-mode="footprint"><strong>Room · Footprint</strong><span>Morrow 原独立小房间 / 足迹页。</span></button>
         </div></section>
@@ -4407,8 +4405,8 @@
   <!-- 便签墙 -->
   <div class="wall" id="noteWall">
     <div class="wall-head">
-      <button class="wclose" id="wallClose" type="button" aria-label="Back to Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg></button>
-      <div class="wt">Notes</div>
+      <button class="wclose" id="wallClose" type="button" aria-label="Back to Memory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg></button>
+      <div class="wt">信箱</div>
       <button class="wcal" id="wallCal" aria-label="按日期查询">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><circle cx="8.5" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="13.5" r="1" fill="currentColor" stroke="none"/></svg>
       </button>
@@ -4420,12 +4418,12 @@
     </div>
     <div class="wall-scroll" id="wallScroll">
       <header class="notes-masthead">
-        <p class="notes-dedication">little words, left for us.</p>
+        <p class="notes-dedication">letters and little notes, left for us.</p>
         <span class="notes-count" id="wallNoteCount">0 notes</span>
       </header>
       <div class="wall-filter" id="wallFilter" style="display:none"></div>
       <div class="wall-body" id="wallBody" aria-live="polite"></div>
-      <footer class="notes-colophon">a little closer, one note at a time.</footer>
+      <footer class="notes-colophon">our letters, our little notes.</footer>
     </div>
   </div>
 
@@ -5244,7 +5242,7 @@ function renderMainNavigationIdentity(){
 }
 function syncDesktopNavigation(){
   const wide=window.matchMedia("(min-width:900px)").matches;
-  const fixed=wide&&document.querySelector(".view.active")?.id==="view-chat";
+  const fixed=false;
   const page=$("#mainNavPage"),wasFixed=document.body.classList.contains("desktop-navigation");
   document.body.classList.toggle("desktop-navigation",fixed);
   if(fixed){
@@ -5310,9 +5308,7 @@ let mainNavTouch=null;
 $("#app").addEventListener("touchstart",event=>{
   mainNavTouch=null;if(event.touches.length!==1)return;
   const touch=event.touches[0],open=$("#mainNavPage").classList.contains("open"),route=currentAppRoute();
-  if(open||(document.body.classList.contains("in-chat")&&touch.clientX<22&&route?.level<=1&&!route.drawer&&!route.overlay&&event.target.closest(".view")&&
-    !event.target.closest("input,textarea,[contenteditable]")))
-    mainNavTouch={x:touch.clientX,y:touch.clientY,open};
+  if(open)mainNavTouch={x:touch.clientX,y:touch.clientY,open};
 },{passive:true});
 $("#app").addEventListener("touchend",event=>{
   const start=mainNavTouch;mainNavTouch=null;if(!start||!event.changedTouches.length)return;
@@ -5463,7 +5459,7 @@ $$(".nav-item").forEach(n=>n.addEventListener("click",()=>{
 }));
 $("#chatBack").onclick=openMainNavigation;
 $("#cycleBack").onclick=()=>navigateMain("more");
-$("#diaryBack").onclick=()=>navigateMain("more");
+$("#diaryBack").onclick=()=>navigateMain("memory");
 
 /* ---------- auth ---------- */
 const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -6424,7 +6420,7 @@ function setWallCalendar(on){
   $("#wallCalendar").hidden=!on;$("#wallCal").classList.toggle("on",on);
   $("#wallCal").setAttribute("aria-expanded",String(on));
 }
-$("#wallClose").onclick=()=>navigateMain("more");
+$("#wallClose").onclick=()=>navigateMain("memory");
 $("#wallCal").onclick=async e=>{e.stopPropagation();const opening=$("#wallCalendar").hidden;setWallCalendar(opening);if(opening)await loadWallCalendar();};
 $("#wallCalendar").onclick=e=>e.stopPropagation();
 $("#wallCalendarPrev").onclick=()=>{wallCalendarMonth=new Date(wallCalendarMonth.getFullYear(),wallCalendarMonth.getMonth()-1,1);loadWallCalendar();};
@@ -8297,6 +8293,7 @@ $("#menuBtn").onclick=(e)=>{e.stopPropagation();
   menuPop.appendChild(mk("new chat",'<path d="M12 5v14M5 12h14"/>',newChat));
   menuPop.appendChild(mk("history",'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',openHistory));
   menuPop.appendChild(mk("moments",'<path d="M4 18c3-7 6-9 8-9s3 4 5 4 2-3 3-6"/><circle cx="5" cy="6" r="1.4"/>',openMoments));
+  menuPop.appendChild(mk("书签",'<path d="M7 4.5h10v15l-5-3-5 3z"/>',openFav));
   menuPop.appendChild(mk("settings",'<path d="M12 2.8l7.8 4.6v9.2L12 21.2l-7.8-4.6V7.4z"/><circle cx="12" cy="12" r="3.1"/>',openChatSettings));
   $(".chat-topbar").appendChild(menuPop);
 };
@@ -11060,7 +11057,7 @@ addEventListener("pointerdown",markNookActivity,{passive:true});
 addEventListener("keydown",markNookActivity,{passive:true});
 addEventListener("visibilitychange",()=>{if(!document.hidden)markNookActivity();});
 </script>
-<script src="/ia-v1.js?v=memoryfix1"></script>
+<script src="/ia-v1.js?v=ia12"></script>
 <script>
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.addEventListener('message',event=>{

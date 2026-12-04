@@ -72,3 +72,7 @@ body:not(.in-chat) #chatHomeBtn{display:none;}
 #mainNavPage .main-nav-footer,#mainNavPage #mainNavChatReturn{display:none!important;}
 /* Memory IA fix: old We/Inner switch is retired from the visible shell. */
 #view-memory #memoryNav{display:none!important;}
+/* IA v1.2: the legacy Morrow global navigation is retired. */
+#chatBack,#mainNavPage{display:none!important;}
+.ia-memory-domain.ia-domain-button{appearance:none;-webkit-appearance:none;width:100%;text-align:left;color:var(--text-primary);font:inherit;cursor:pointer;}
+.ia-memory-domain.ia-domain-button:active{transform:scale(.985);}
