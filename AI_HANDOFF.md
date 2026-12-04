@@ -78,3 +78,9 @@ Memory now owns 记忆 / 来时路 / 日记 / 信箱 / 相册 / 关于我们. Jo
 ## IA v1.3 — Memory must follow canonical Supabase ownership
 
 Do not redesign Memory by copying Morrow's native content categories. The live authority is `rai-shared-memory` Supabase. Preserve this life-level mapping during visual work: 最近的事 / 关于我们 / 拾光 / 来时路 / 日记 / 信箱 / 相册. Recall is search, not a room. Morrow Diary/Notes may be styled/reused as UI shells, but must not be treated as canonical data sources in the final B integration.
+
+## IA v1.4 — Night archive + life-module boundary
+
+Night is not ordinary Diary. It maps to Supabase `journal_entries(type=night)` and represents one intimate chat scene as one readable narrative archive, preserving source references back to the original raw/candidate message range. Do not merge it with the structured intimacy playbook: Night is occurrence history; the playbook is long-term patterns/preferences/reactions/boundaries.
+
+More now follows active-life modules: 身体 (Tide), 提醒 (Alarm), 声音与一起 (Voice/Together), 留影与足迹 (Keepsake/Footprint), 私密 (playbook), 开发与维护 (Tool/Abstract). Memory is for what remains; More is for what is currently being done/tracked.

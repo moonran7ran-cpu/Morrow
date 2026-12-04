@@ -75,7 +75,8 @@
         <button type="button" class="ia-memory-hub-card" data-memory-section="about"><strong>关于我们</strong><span>我们、染染、阿砚，以及我慢慢形成的理解。</span><small>Long-term Memory</small></button>
         <button type="button" class="ia-memory-hub-card" data-memory-section="moments"><strong>拾光</strong><span>那些小小的、舍不得丢掉的日常瞬间。</span><small>Everyday moments</small></button>
         <button type="button" class="ia-memory-hub-card" data-memory-section="journey"><strong>来时路</strong><span>完整事件、第一次、旅行、关系节点和重要转折。</span><small>Episodes</small></button>
-        <button type="button" class="ia-memory-hub-card" data-memory-view="diary"><strong>日记</strong><span>日常记录与夜记；继续复用成熟的 Diary 外壳。</span><small>Journal</small></button>
+        <button type="button" class="ia-memory-hub-card" data-memory-view="diary"><strong>日记</strong><span>普通日记与日常记录；写下来，是因为想留下。</span><small>Diary</small></button>
+        <button type="button" class="ia-memory-hub-card" data-memory-section="night"><strong>夜记</strong><span>每一次亲密场景的小说式档案；轻量回看整场过程，也能追到当时的聊天来源。</span><small>Intimate scenes</small></button>
         <button type="button" class="ia-memory-hub-card" data-memory-view="notes"><strong>信箱</strong><span>我们的信、小纸条，以及写给未来、到时才能打开的信。</span><small>Letters & notes</small></button>
         <button type="button" class="ia-memory-hub-card" data-memory-section="album"><strong>相册</strong><span>正式 Album；照片、画作和它们背后的话。</span><small>Album</small></button>
       </div>`;
@@ -99,6 +100,7 @@
       recent:['最近的事','正式来源：recent_state。默认只看未完成；已完成可在历史里展开，不删除。'],
       moments:['拾光','正式来源：memories 中 memory_home = everyday。这里放小瞬间，不和完整 Episode 混在一起。'],
       journey:['来时路','正式来源：life_episodes。生活界面默认只展示 published；draft、候选分段与证据审核留在后台。'],
+      night:['夜记','正式来源：journal_entries(type = night)。一场亲密聊天成一篇小说式场景档案；正文以当时的长篇叙事为主体，保留 source_ref 指向原聊天范围，方便轻量回看或追到当时。'],
       album:['相册','正式来源：album_items + private storage。Morrow Keepsake 不冒充正式 Album；以后可以复用它的视觉，但数据源要换成 Album。'],
     };
     return copies[section]||['Memory',''];
@@ -106,7 +108,7 @@
 
   function setIaMemorySection(section){
     ensureMemoryShell();
-    section=['home','recent','about','moments','journey','album','search'].includes(section)?section:'home';
+    section=['home','recent','about','moments','journey','night','album','search'].includes(section)?section:'home';
     localStorage.setItem('iaMemorySection',section==='search'?'home':section);
     const hub=$ia('#iaMemoryHub'),detail=$ia('#iaMemoryDetail');
     const we=$ia('#memoryWePanel'),nook=$ia('#memoryNookPanel'),ombre=$ia('#memoryOmbrePanel'),note=$ia('#iaRecallNote');

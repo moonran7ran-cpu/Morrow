@@ -3256,7 +3256,7 @@
     </style>
     <!-- UI Lab only: detached mock API -->
   <script src="/mock-api.js?v=memoryfix1"></script>
-  <link rel="stylesheet" href="/ia-v1.css?v=ia13">
+  <link rel="stylesheet" href="/ia-v1.css?v=ia14">
 </head>
 <body>
 
@@ -3838,19 +3838,26 @@
     <!-- IA v1: More / grouped secondary life features -->
     <section class="view" id="view-more">
       <div class="ia-shell-page">
-        <header class="ia-page-head"><div><div class="ia-page-kicker">more</div><h1 class="ia-page-title">生活里的其他房间</h1><div class="ia-page-sub">不知道最终放哪的功能先住 More，但必须分组，不让它变成第二个杂物首页。</div></div></header>
-        <section class="ia-more-group"><h2>生活工具</h2><div class="ia-more-list">
-          <button class="ia-more-item" type="button" data-more-view="cycle"><strong>Tide</strong><span>周期、症状和生活记录。</span></button>
-          <button class="ia-more-item" type="button" data-more-view="night" data-more-mode="footprint"><strong>Room · Footprint</strong><span>Morrow 原独立小房间 / 足迹页。</span></button>
+        <header class="ia-page-head"><div><div class="ia-page-kicker">more</div><h1 class="ia-page-title">生活里的其他房间</h1><div class="ia-page-sub">这里放正在发生的生活功能：身体、提醒、声音、一起与私密工具。留下来的生活再进入 Memory。</div></div></header>
+        <section class="ia-more-group"><h2>身体</h2><div class="ia-more-list">
+          <button class="ia-more-item" type="button" data-more-view="cycle"><strong>Tide · 周期</strong><span>周期、症状和身体状态。它负责正在发生的身体记录，不和 Memory 的回忆层混在一起。</span></button>
         </div></section>
-        <section class="ia-more-group"><h2>声音与收藏</h2><div class="ia-more-list">
+        <section class="ia-more-group"><h2>提醒</h2><div class="ia-more-list">
+          <button class="ia-more-item" type="button" data-more-view="night" data-more-mode="alarm"><strong>Alarm</strong><span>未来要发生的提醒与行动；完成以后，重要的事再进入 Recent 或其他记忆层。</span></button>
+        </div></section>
+        <section class="ia-more-group"><h2>声音与一起</h2><div class="ia-more-list">
           <button class="ia-more-item" type="button" data-more-view="night" data-more-mode="voice"><strong>Voice</strong><span>声音信和语音类内容。</span></button>
-          <button class="ia-more-item" type="button" data-more-view="night" data-more-mode="keepsake"><strong>Keepsake</strong><span>收藏下来的小东西。</span></button>
-          <button class="ia-more-item" type="button" data-more-view="night" data-more-mode="together"><strong>Together</strong><span>Morrow 原一起听 / 一起留存的内容。</span></button>
-          <button class="ia-more-item" type="button" data-more-view="night" data-more-mode="alarm"><strong>Alarm</strong><span>闹钟与提醒。</span></button>
+          <button class="ia-more-item" type="button" data-more-view="night" data-more-mode="together"><strong>Together</strong><span>一起听、一起做的同步体验。</span></button>
         </div></section>
-        <section class="ia-more-group"><h2>记录与工具</h2><div class="ia-more-list">
-          <button class="ia-more-item dev" type="button" data-more-view="night" data-more-mode="tool"><strong>Tool</strong><span>工具调用记录；以后可再判断是否下沉 Developer。</span></button>
+        <section class="ia-more-group"><h2>留影与足迹</h2><div class="ia-more-list">
+          <button class="ia-more-item" type="button" data-more-view="night" data-more-mode="keepsake"><strong>Keepsake</strong><span>Morrow 原留影功能；它不是正式 Album，是否继续保留以后再定。</span></button>
+          <button class="ia-more-item" type="button" data-more-view="night" data-more-mode="footprint"><strong>Footprint</strong><span>Morrow 原足迹页；先保留现成功能，不把它并入 Memory。</span></button>
+        </div></section>
+        <section class="ia-more-group"><h2>私密</h2><div class="ia-more-list">
+          <div class="ia-more-item pending"><strong>私密手册</strong><span>正式 Supabase 已有玩法、反应、语言、边界等结构化记录；B 还没接，只保留正确位置。</span></div>
+        </div></section>
+        <section class="ia-more-group"><h2>开发与维护</h2><div class="ia-more-list">
+          <button class="ia-more-item dev" type="button" data-more-view="night" data-more-mode="tool"><strong>Tool</strong><span>工具调用记录；以后可继续下沉到 Settings / Developer。</span></button>
           <button class="ia-more-item dev" type="button" data-more-view="night" data-more-mode="summary"><strong>Abstract</strong><span>摘要 / Continuity 记录；当前先保留原功能。</span></button>
         </div></section>
       </div>
@@ -11061,7 +11068,7 @@ addEventListener("pointerdown",markNookActivity,{passive:true});
 addEventListener("keydown",markNookActivity,{passive:true});
 addEventListener("visibilitychange",()=>{if(!document.hidden)markNookActivity();});
 </script>
-<script src="/ia-v1.js?v=ia13"></script>
+<script src="/ia-v1.js?v=ia14"></script>
 <script>
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.addEventListener('message',event=>{

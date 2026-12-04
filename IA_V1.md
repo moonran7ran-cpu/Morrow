@@ -29,7 +29,8 @@ Memory landing rooms:
 - 关于我们 → confirmed `memories` whose `memory_home` is `about_us`, `about_ranran`, `about_ayan`, or `understanding`
 - 拾光 → confirmed `memories` whose `memory_home = everyday`
 - 来时路 → `life_episodes`, user-facing UI defaults to `status = published`
-- 日记 → `journal_entries` with `type = diary` or `type = night`; Morrow Diary/Kept may be reused as the visual shell, but the final data adapter must point to Supabase
+- 日记 → `journal_entries` with `type = diary`; ordinary authored daily records
+- 夜记 → `journal_entries` with `type = night`; occurrence-level intimate scene archives. One scene becomes one readable narrative entry. Preserve `source_ref` to the original chat range so the default view can be lightweight prose while “回到当时 / 查看原场景” can drill back to source evidence. Existing live data already has source refs on 28/29 night entries.
 - 信箱 → `journal_entries` with `type = note`, including `unlock_at` for future letters; Morrow Notes may be reused as a visual shell only, not as the authority
 - 相册 → `album_items` + the private `album` Storage bucket
 
@@ -57,11 +58,14 @@ Purpose: conversation only.
 ### More
 Purpose: grouped secondary life tools and temporary homes for features whose final ownership is not decided.
 
-Current groups include:
+Current groups:
 
-- Life tools: Tide, Room / Footprint
-- Voice & keepsakes: Voice, Keepsake, Together, Alarm
-- Records & tools: Tool, Abstract
+- 身体 → Tide / 周期。This is the active body-tracking surface; short-lived body context may also flow into Recent, but the tracker itself is not Memory.
+- 提醒 → Alarm. This is an action/future layer; important completed events may later become Recent/Episode/other memory content.
+- 声音与一起 → Voice / Together
+- 留影与足迹 → Keepsake / Footprint. Keepsake remains distinct from formal Album.
+- 私密 → structured intimacy playbook (Supabase authority; UI not connected yet)
+- 开发与维护 → Tool / Abstract for now; may later move under Settings / Developer
 
 Journal and Notes do not belong in More anymore; they live under Memory as 日记 and 信箱.
 
@@ -92,7 +96,7 @@ Future additions can be added only when needed. Developer-only items may later b
 3. Do not replace working Morrow functionality with mock-only interactions.
 4. Do not delete existing Morrow Settings functions.
 5. Do not turn More into an ungrouped grid of unrelated buttons.
-6. Memory remains a card-based life hub: 最近的事 / 关于我们 / 拾光 / 来时路 / 日记 / 信箱 / 相册. Recall stays search, not a room.
+6. Memory remains a card-based life hub: 最近的事 / 关于我们 / 拾光 / 来时路 / 日记 / 夜记 / 信箱 / 相册. Recall stays search, not a room.
 7. Mobile iPhone/iPad is the primary layout target.
 8. Chat must retain as much vertical space as possible.
 9. Visual components may change freely; page responsibility and navigation destinations may not.

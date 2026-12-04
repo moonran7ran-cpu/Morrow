@@ -52,3 +52,13 @@ Memory was reworked after inspecting the live `rai-shared-memory` Supabase proje
 - Recall is no longer a Memory room; it becomes Memory search backed by the derived `memory_recall_index` later.
 - Draft Episode/candidate/evidence/import/sync/revision layers are deliberately not daily navigation.
 - Morrow Diary/Notes may remain useful visual shells, but the final data authority must be Supabase, not Morrow local storage.
+
+
+## IA v1.4 — Night scene archive + active life modules
+
+- Split 夜记 out of ordinary 日记.
+- 夜记 maps to canonical `journal_entries(type=night)` and is defined as one intimate chat scene per narrative entry.
+- Verified live Supabase: 29 night entries exist; 28 already carry `source_ref` values pointing to raw candidate ranges. This supports lightweight prose-first replay with optional source drill-down later.
+- Kept `intimacy_playbook` separate: occurrence archive vs structured long-term preferences/reactions/language/boundaries.
+- Reorganized More by active-life responsibility: 身体 / 提醒 / 声音与一起 / 留影与足迹 / 私密 / 开发与维护.
+- Tide is the body tracker, Alarm is the action/reminder layer; both can feed Memory later without living inside Memory.
