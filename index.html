@@ -3256,7 +3256,7 @@
     </style>
     <!-- UI Lab only: detached mock API -->
   <script src="/mock-api.js?v=memoryfix1"></script>
-  <link rel="stylesheet" href="/ia-v1.css?v=ia12">
+  <link rel="stylesheet" href="/ia-v1.css?v=ia13">
 </head>
 <body>
 
@@ -8639,7 +8639,11 @@ async function loadOmbreMemory(check=true){
   try{if(check)await api("/api/ombre-recall/auto-check",{method:"POST"});const r=await api("/api/ombre-recall"),data=await r.json();if(!r.ok)throw new Error(data.error||"读取失败");OMBRE_LIBRARY=data;renderOmbreServers();renderOmbreStatus();renderOmbreCards();}
   catch(error){$("#ombreCards").innerHTML='<div class="ombre-library-empty">暂时没能打开 Ombre 卡片。</div>';toast(error.message||"读取失败");}
 }
-$("#memoryMenuBtn").onclick=()=>navigateMain("home");
+$("#memoryMenuBtn").onclick=()=>{
+  const hub=$("#iaMemoryHub");
+  if(typeof setIaMemorySection==="function"&&hub&&hub.hidden){setIaMemorySection("home");return;}
+  navigateMain("home");
+};
 $$("#memoryNav button").forEach(button=>button.onclick=()=>setMemoryMode(button.dataset.memoryMode));
 $("#memoryNav").addEventListener("keydown",event=>{
   if(!["ArrowLeft","ArrowRight","Home","End"].includes(event.key))return;
@@ -11057,7 +11061,7 @@ addEventListener("pointerdown",markNookActivity,{passive:true});
 addEventListener("keydown",markNookActivity,{passive:true});
 addEventListener("visibilitychange",()=>{if(!document.hidden)markNookActivity();});
 </script>
-<script src="/ia-v1.js?v=ia12"></script>
+<script src="/ia-v1.js?v=ia13"></script>
 <script>
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.addEventListener('message',event=>{

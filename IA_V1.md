@@ -21,22 +21,27 @@ Contains only things that answer “what is happening now / where do I most like
 Home is not Chat and not a tool dashboard.
 
 ### Memory
-Purpose: the human-facing home for things we remember, keep, revisit, and write to each other. The UI may gather different backend stores here without merging their data models.
+Purpose: the human-facing home for things we remember, keep, revisit, and write to each other. The UI groups canonical Supabase stores by life meaning rather than exposing database tables.
 
-Top-level Memory rooms:
+Memory landing rooms:
 
-- 记忆: Recent / long-term Memory / Recall
-- 来时路: complete episodes, firsts, trips, relationship milestones, important turns
-- 日记: reuses Morrow's working Diary / Kept experience; backend remains Journal, not long-term Memory
-- 信箱: reuses Morrow Notes for letters and little notes between us
-- 相册: reserved for our formal Album; do not silently replace it with Morrow Keepsake
-- 关于我们: stable user profile + assistant identity / relationship core
+- 最近的事 → `recent_state`
+- 关于我们 → confirmed `memories` whose `memory_home` is `about_us`, `about_ranran`, `about_ayan`, or `understanding`
+- 拾光 → confirmed `memories` whose `memory_home = everyday`
+- 来时路 → `life_episodes`, user-facing UI defaults to `status = published`
+- 日记 → `journal_entries` with `type = diary` or `type = night`; Morrow Diary/Kept may be reused as the visual shell, but the final data adapter must point to Supabase
+- 信箱 → `journal_entries` with `type = note`, including `unlock_at` for future letters; Morrow Notes may be reused as a visual shell only, not as the authority
+- 相册 → `album_items` + the private `album` Storage bucket
 
-Formal Supabase Memory is not connected in this UI Lab yet. Missing stores must show an honest placeholder rather than fake records.
+Recall is not a room. `memory_recall_index` is a rebuildable derived search/recall index over canonical Memory/Episode sources and should power Memory search. User-facing search must not surface unfinished draft Episodes as if they were formal memories.
 
-Ombre / Morrow recall remains available as an experimental Recall surface from the 记忆 room; it is not the formal Memory authority.
+`content_revisions` is revision history and belongs behind item history / Developer tools, not the Memory home.
 
-Prompt is not ordinary Memory; it belongs in Settings / Companion when that grouping is added later.
+Raw/evidence/candidate/import/sync tables remain backend layers. They may support “查看原话 / evidence” drill-down but must not be exposed as daily navigation.
+
+The private intimacy playbook is a specialized companion feature, not a primary Memory room. Keep it in a dedicated private surface (for example More / 私密手册) if exposed later.
+
+Prompt is configuration, not Memory. It belongs in Settings / Companion when that Settings grouping is added.
 
 ### Chat
 Purpose: conversation only.
@@ -87,7 +92,7 @@ Future additions can be added only when needed. Developer-only items may later b
 3. Do not replace working Morrow functionality with mock-only interactions.
 4. Do not delete existing Morrow Settings functions.
 5. Do not turn More into an ungrouped grid of unrelated buttons.
-6. Memory top-level rooms remain: 记忆 / 来时路 / 日记 / 信箱 / 相册 / 关于我们.
+6. Memory remains a card-based life hub: 最近的事 / 关于我们 / 拾光 / 来时路 / 日记 / 信箱 / 相册. Recall stays search, not a room.
 7. Mobile iPhone/iPad is the primary layout target.
 8. Chat must retain as much vertical space as possible.
 9. Visual components may change freely; page responsibility and navigation destinations may not.

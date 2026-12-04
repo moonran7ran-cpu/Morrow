@@ -74,3 +74,7 @@ From this point forward, visual redesign should treat the information architectu
 ## IA v1.2 ownership update
 
 Memory now owns 记忆 / 来时路 / 日记 / 信箱 / 相册 / 关于我们. Journal and Notes must not be moved back into More during visual redesign. The old full-page Morrow navigation is retired. Chat uses its native three-dot menu for New chat / History / Moments / 书签 / Chat settings; do not recreate a second Chat navigation drawer.
+
+## IA v1.3 — Memory must follow canonical Supabase ownership
+
+Do not redesign Memory by copying Morrow's native content categories. The live authority is `rai-shared-memory` Supabase. Preserve this life-level mapping during visual work: 最近的事 / 关于我们 / 拾光 / 来时路 / 日记 / 信箱 / 相册. Recall is search, not a room. Morrow Diary/Notes may be styled/reused as UI shells, but must not be treated as canonical data sources in the final B integration.

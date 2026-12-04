@@ -35,3 +35,20 @@ See `IA_V1.md` for the architecture contract.
 - Chat's legacy full-page Morrow navigation is retired: hamburger hidden, edge-swipe opening disabled, desktop auto-sidebar disabled.
 - Chat's native three-dot menu now adds 书签 using the existing Favorites drawer.
 - Chat keeps its native History / Moments / Settings instead of duplicating them in a second drawer.
+
+## IA v1.3 — canonical Supabase Memory mapping
+
+Memory was reworked after inspecting the live `rai-shared-memory` Supabase project instead of inferring categories from Morrow.
+
+- Replaced the horizontal Memory room tabs with a card-based life hub.
+- Memory hub rooms now map to canonical stores:
+  - 最近的事 → `recent_state`
+  - 关于我们 → confirmed long-term `memories` (`about_us` / `about_ranran` / `about_ayan` / `understanding`)
+  - 拾光 → confirmed `memories` with `memory_home = everyday`
+  - 来时路 → published `life_episodes`
+  - 日记 → `journal_entries` (`diary` + `night`)
+  - 信箱 → `journal_entries` (`note`, including `unlock_at` future letters)
+  - 相册 → `album_items` + private `album` Storage bucket
+- Recall is no longer a Memory room; it becomes Memory search backed by the derived `memory_recall_index` later.
+- Draft Episode/candidate/evidence/import/sync/revision layers are deliberately not daily navigation.
+- Morrow Diary/Notes may remain useful visual shells, but the final data authority must be Supabase, not Morrow local storage.

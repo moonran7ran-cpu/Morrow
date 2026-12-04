@@ -76,3 +76,20 @@ body:not(.in-chat) #chatHomeBtn{display:none;}
 #chatBack,#mainNavPage{display:none!important;}
 .ia-memory-domain.ia-domain-button{appearance:none;-webkit-appearance:none;width:100%;text-align:left;color:var(--text-primary);font:inherit;cursor:pointer;}
 .ia-memory-domain.ia-domain-button:active{transform:scale(.985);}
+/* IA v1.3: Memory mirrors the canonical Supabase content architecture. */
+.ia-memory-hub{max-width:760px;margin:0 auto;padding:0 16px 100px;display:grid;gap:14px;}
+.ia-memory-hub[hidden]{display:none!important;}
+.ia-memory-search-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0 4px;}
+.ia-memory-search-row>div{min-width:0;display:grid;gap:4px;}
+.ia-memory-search-row strong{font-size:17px;color:var(--text-primary);}
+.ia-memory-search-row span{font-size:11px;line-height:1.45;color:var(--text-secondary);}
+.ia-memory-search-row button{flex:none;border:1px solid var(--border);background:var(--surface-raised);color:var(--accent-strong);border-radius:999px;padding:9px 13px;font-size:12px;}
+.ia-memory-hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.ia-memory-hub-card{appearance:none;-webkit-appearance:none;border:1px solid var(--border);background:var(--surface-raised);color:var(--text-primary);border-radius:18px;padding:15px;text-align:left;min-height:122px;display:flex;flex-direction:column;box-shadow:0 6px 18px var(--shadow);}
+.ia-memory-hub-card strong{font-size:15px;line-height:1.25;}
+.ia-memory-hub-card span{font-size:11px;line-height:1.5;color:var(--text-secondary);margin-top:7px;}
+.ia-memory-hub-card small{font-size:10px;color:var(--accent-strong);margin-top:auto;padding-top:12px;letter-spacing:.03em;}
+.ia-memory-hub-card:active{transform:scale(.985);}
+.ia-memory-return{margin-top:14px;border:1px solid var(--border);background:var(--floating-surface);color:var(--text-primary);border-radius:999px;padding:9px 14px;font-size:12px;}
+#view-memory #iaMemoryTabs{display:none!important;}
+@media (min-width:720px){.ia-memory-hub-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
