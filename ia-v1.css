@@ -94,3 +94,5 @@ body:not(.in-chat) #chatHomeBtn{display:none;}
 #view-memory #iaMemoryTabs{display:none!important;}
 @media (min-width:720px){.ia-memory-hub-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
 .ia-more-item.pending{opacity:.78;cursor:default;}
+/* IA v1.5: legacy proactive/heart-tide UI is retired from the future-facing shell. */
+#proactiveCard{display:none!important;}

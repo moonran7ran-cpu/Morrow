@@ -10,7 +10,6 @@ Purpose: daily life landing page.
 Contains only things that answer “what is happening now / where do I most likely want to go next?”
 
 - today / time
-- companion proactive state or unread movement
 - continue Chat
 - entry to Memory
 - entry to More
@@ -18,7 +17,7 @@ Contains only things that answer “what is happening now / where do I most like
 - lightweight recent life previews
 - shared-date / anniversary style life cards
 
-Home is not Chat and not a tool dashboard.
+Home is not Chat and not a tool dashboard. The old proactive/心潮 scheduler is not part of the future IA. A future autonomous Wake system, if built, is a separate architecture and is not represented as a Home card yet.
 
 ### Memory
 Purpose: the human-facing home for things we remember, keep, revisit, and write to each other. The UI groups canonical Supabase stores by life meaning rather than exposing database tables.

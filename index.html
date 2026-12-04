@@ -3256,7 +3256,7 @@
     </style>
     <!-- UI Lab only: detached mock API -->
   <script src="/mock-api.js?v=memoryfix1"></script>
-  <link rel="stylesheet" href="/ia-v1.css?v=ia14">
+  <link rel="stylesheet" href="/ia-v1.css?v=ia15">
 </head>
 <body>
 
@@ -3319,11 +3319,11 @@
         </header>
         <div class="ia-grid">
           <section class="ia-card ia-primary-card">
-            <div class="ia-home-now"><div><div class="ia-home-clock" id="iaHomeClock">--:--</div><div class="ia-home-date" id="iaHomeDate"></div></div><div class="ia-pulse" id="iaHomePulse">正在读取今天的动静</div></div>
+            <div class="ia-home-now"><div><div class="ia-home-clock" id="iaHomeClock">--:--</div><div class="ia-home-date" id="iaHomeDate"></div></div></div>
             <div class="ia-actions">
               <button class="ia-action primary" type="button" data-ia-go="chat"><strong>继续聊天</strong><span>回到我们正在说的话</span></button>
-              <button class="ia-action" type="button" data-ia-go="memory"><strong>Memory</strong><span>最近、长期记忆、来时路与 Recall</span></button>
-              <button class="ia-action" type="button" data-ia-go="more"><strong>More</strong><span>日记、Notes、Tide、声音和其他生活功能</span></button>
+              <button class="ia-action" type="button" data-ia-go="memory"><strong>Memory</strong><span>最近的事、关于我们、拾光、来时路与留下来的生活</span></button>
+              <button class="ia-action" type="button" data-ia-go="more"><strong>More</strong><span>身体、提醒、声音、一起与其他正在发生的生活功能</span></button>
               <button class="ia-action" type="button" data-ia-go="settings"><strong>Settings</strong><span>Morrow 原设置完整保留</span></button>
             </div>
           </section>
@@ -3334,7 +3334,7 @@
           <button class="ia-mini" type="button" data-ia-go="diary"><strong>日记</strong><span id="iaHomeDiary">读取中…</span></button>
         </div>
         <div class="ia-section-title">我们</div>
-        <div class="ia-grid"><section class="ia-card"><h3 id="iaTogether">我们的时间会放在这里。</h3><p>纪念日、主动消息、心潮和真正需要每天看见的生活卡片，以后都从 Home 往这里接，不再塞进 Chat 或 Settings。</p><div class="ia-status-line"><i class="ia-status-dot"></i><span>IA v1 只定房间，不伪造后端能力。</span></div></section></div>
+        <div class="ia-grid"><section class="ia-card"><h3 id="iaTogether">我们的时间会放在这里。</h3><p>纪念日、今天的重要生活状态和真正需要每天看见的东西，以后都从 Home 往这里接，不再塞进 Chat 或 Settings。</p><div class="ia-status-line"><i class="ia-status-dot"></i><span>IA v1 只定房间，不伪造后端能力。</span></div></section></div>
       </div>
     </section>
 
@@ -11068,7 +11068,7 @@ addEventListener("pointerdown",markNookActivity,{passive:true});
 addEventListener("keydown",markNookActivity,{passive:true});
 addEventListener("visibilitychange",()=>{if(!document.hidden)markNookActivity();});
 </script>
-<script src="/ia-v1.js?v=ia14"></script>
+<script src="/ia-v1.js?v=ia15"></script>
 <script>
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.addEventListener('message',event=>{

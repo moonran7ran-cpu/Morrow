@@ -13,14 +13,11 @@
 
   async function loadHomeIa(){
     localClock();
-    const [proactive,note,diary,together]=await Promise.all([
-      safeJson(api('/api/proactive/status')),
+    const [note,diary,together]=await Promise.all([
       safeJson(api('/api/notes/latest')),
       safeJson(api('/api/diary/latest')),
       safeJson(api('/api/together-date')),
     ]);
-    const pulse=$ia('#iaHomePulse');
-    if(pulse) pulse.textContent=proactive?.unread_count ? `有 ${proactive.unread_count} 条新动静` : (proactive?.enabled ? '心潮在运行' : '今天很安静');
     const noteEl=$ia('#iaHomeNote');
     if(noteEl)noteEl.textContent=note?.content || '还没有新的纸条。';
     const diaryEl=$ia('#iaHomeDiary');

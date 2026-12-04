@@ -62,3 +62,12 @@ Memory was reworked after inspecting the live `rai-shared-memory` Supabase proje
 - Kept `intimacy_playbook` separate: occurrence archive vs structured long-term preferences/reactions/language/boundaries.
 - Reorganized More by active-life responsibility: 身体 / 提醒 / 声音与一起 / 留影与足迹 / 私密 / 开发与维护.
 - Tide is the body tracker, Alarm is the action/reminder layer; both can feed Memory later without living inside Memory.
+
+
+## IA v1.5 — retire legacy 心潮 direction
+
+- Removed proactive/心潮 status from the Home IA.
+- Hid the legacy proactive settings card from the future-facing UI Lab.
+- Kept backend code untouched for rollback/reference; this is an IA decision, not a destructive backend removal.
+- Future autonomy, if built, will be a separate autonomous Wake system (“自己醒”), not an extension of the current scheduler.
+- Desire/emotion system is deferred with no current implementation commitment.

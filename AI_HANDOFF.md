@@ -8,7 +8,7 @@ Redesign and reorganize the **frontend only** of an AI companion app. This detac
 
 Use five stable top-level destinations:
 
-1. **Home** — real life dashboard: today/time, companion state, proactive notes, anniversaries and small life cards.
+1. **Home** — real life dashboard: today/time, anniversaries and small life cards. Legacy proactive/心潮 is retired from future IA.
 2. **Memory** — Recent, long-term Memory, Episode/recall views, plus an “About us” entry for stable user/assistant/relationship information.
 3. **Chat** — clean daily conversation. Keep a chat-side drawer for quick chat controls and shortcuts.
 4. **More** — the safe holding area for useful life features that do not yet deserve a primary tab: Journal, Album, Calls, Notes, Keepsake, Voice Letter, Tide/cycle, Alarm, future social/feed ideas, etc.
@@ -84,3 +84,9 @@ Do not redesign Memory by copying Morrow's native content categories. The live a
 Night is not ordinary Diary. It maps to Supabase `journal_entries(type=night)` and represents one intimate chat scene as one readable narrative archive, preserving source references back to the original raw/candidate message range. Do not merge it with the structured intimacy playbook: Night is occurrence history; the playbook is long-term patterns/preferences/reactions/boundaries.
 
 More now follows active-life modules: 身体 (Tide), 提醒 (Alarm), 声音与一起 (Voice/Together), 留影与足迹 (Keepsake/Footprint), 私密 (playbook), 开发与维护 (Tool/Abstract). Memory is for what remains; More is for what is currently being done/tracked.
+
+## IA v1.5 — retire 心潮 / proactive direction
+
+Do not continue the existing proactive-message / heart-tide scheduler as the future companion autonomy design. It is hidden from the future-facing UI Lab and should be treated as legacy/rollback-only behavior until an explicit migration decision is made.
+
+Future autonomy direction, if pursued: a distinct autonomous Wake mechanism (“自己醒”), designed separately from the old scheduled proactive system. Desire/emotion modeling is explicitly deferred; do not invent or implement it yet.
