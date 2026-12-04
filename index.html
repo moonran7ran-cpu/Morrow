@@ -3256,7 +3256,7 @@
     </style>
     <!-- UI Lab only: detached mock API -->
   <script src="/mock-api.js?v=memoryfix1"></script>
-  <link rel="stylesheet" href="/ia-v1.css?v=ia19">
+  <link rel="stylesheet" href="/ia-v1.css?v=ia20">
 </head>
 <body>
 
@@ -5422,7 +5422,9 @@ function navigateSettingsDetail(detail){
   history.pushState(appRoute(3,"settings",{panel:detail.panel,detail}),"");
 }
 async function navigateDiaryDetail(entryId){
-  if(await openDiaryDetail(entryId))history.pushState(appRoute(2,"diary",{detail:{type:"diary-entry",id:entryId}}),"");
+  if(!await openDiaryDetail(entryId))return;
+  const route=currentAppRoute()||appRoute(2,"diary",{parent:"memory"});
+  history.pushState({...route,level:(route.level||2)+1,detail:{type:"diary-entry",id:entryId}},"");
 }
 function backToAppLevel(level,fallback){
   const route=currentAppRoute();
@@ -5478,8 +5480,8 @@ $$(".nav-item").forEach(n=>n.addEventListener("click",()=>{
   navigateMain(n.dataset.view,n.dataset.mode?{tidyMode:n.dataset.mode}:{});
 }));
 $("#chatBack").onclick=openMainNavigation;
-$("#cycleBack").onclick=()=>navigateMain("more");
-$("#diaryBack").onclick=()=>navigateMain("memory");
+$("#cycleBack").onclick=()=>backToAppLevel(1,()=>navigateMain("more"));
+$("#diaryBack").onclick=()=>backToAppLevel(1,()=>navigateMain("memory"));
 
 /* ---------- auth ---------- */
 const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -6060,7 +6062,7 @@ function startDiaryInlineEdit(){
   };
   requestAnimationFrame(()=>{textarea.focus();textarea.setSelectionRange(textarea.value.length,textarea.value.length);});
 }
-$("#diaryDetailBack").onclick=()=>backToAppLevel(1,showDiaryFeed);
+$("#diaryDetailBack").onclick=()=>{if(currentAppRoute()?.detail?.type==="diary-entry")history.back();else showDiaryFeed();};
 function setDiaryPopover(kind,on){
   const cal=$("#diaryCalendarPopover"),filter=$("#diaryFilterPopover");
   cal.hidden=!(kind==="calendar"&&on);filter.hidden=!(kind==="filter"&&on);
@@ -6440,7 +6442,7 @@ function setWallCalendar(on){
   $("#wallCalendar").hidden=!on;$("#wallCal").classList.toggle("on",on);
   $("#wallCal").setAttribute("aria-expanded",String(on));
 }
-$("#wallClose").onclick=()=>navigateMain("memory");
+$("#wallClose").onclick=()=>backToAppLevel(1,()=>navigateMain("memory"));
 $("#wallCal").onclick=async e=>{e.stopPropagation();const opening=$("#wallCalendar").hidden;setWallCalendar(opening);if(opening)await loadWallCalendar();};
 $("#wallCalendar").onclick=e=>e.stopPropagation();
 $("#wallCalendarPrev").onclick=()=>{wallCalendarMonth=new Date(wallCalendarMonth.getFullYear(),wallCalendarMonth.getMonth()-1,1);loadWallCalendar();};
@@ -7938,7 +7940,7 @@ $("#btnAlbum").onclick=()=>$("#fileAlbum").click();
 $("#btnFile").onclick=()=>$("#filePick").click();
 $("#btnSticker").onclick=()=>openStickerTray();
 $("#btnMusic").onclick=()=>{togglePlus(false);openMusicSheet();};
-$("#btnPhone").onclick=()=>toast("开发中，待开放");
+$("#btnPhone").onclick=()=>toast("实时通话界面尚未接入 B；这里以后直接进入通话态，不新增导航页面");
 $$("#plusMain button").forEach(button=>{button.addEventListener("pointerdown",()=>{button.classList.remove("press-flash");void button.offsetWidth;button.classList.add("press-flash");setTimeout(()=>button.classList.remove("press-flash"),180);});});
 const musicAudio=$("#musicAudio"),musicPlayer=$("#musicPlayer"),musicSheetSeek=$("#musicSheetSeek"),musicDetailSeek=$("#musicDetailSeek");
 let musicStreamRecoveryAttempted=false,musicStreamRecovering=false,musicLastObservedTime=0;
@@ -8675,8 +8677,11 @@ async function loadOmbreMemory(check=true){
   catch(error){$("#ombreCards").innerHTML='<div class="ombre-library-empty">暂时没能打开 Ombre 卡片。</div>';toast(error.message||"读取失败");}
 }
 $("#memoryMenuBtn").onclick=()=>{
-  const hub=$("#iaMemoryHub");
-  if(typeof setIaMemorySection==="function"&&hub&&hub.hidden){setIaMemorySection("home");return;}
+  const hub=$("#iaMemoryHub"),route=currentAppRoute();
+  if(typeof setIaMemorySection==="function"&&hub&&hub.hidden){
+    if(route?.view==="memory"&&route.level>1)history.back();else setIaMemorySection("home");
+    return;
+  }
   navigateMain("home");
 };
 $$("#memoryNav button").forEach(button=>button.onclick=()=>setMemoryMode(button.dataset.memoryMode));
@@ -9888,7 +9893,7 @@ async function loadSummaryLogs(){
     box.appendChild(d);
   });
 }
-$("#tidyMenuBtn").onclick=()=>navigateMain("more");
+$("#tidyMenuBtn").onclick=()=>backToAppLevel(1,()=>navigateMain("more"));
 function openAssistPrompt(key,recordHistory=true){
   const cfg=ASSISTANTS[key];if(!cfg)return;
   editingAssistPrompt=key;
@@ -11096,7 +11101,7 @@ addEventListener("pointerdown",markNookActivity,{passive:true});
 addEventListener("keydown",markNookActivity,{passive:true});
 addEventListener("visibilitychange",()=>{if(!document.hidden)markNookActivity();});
 </script>
-<script src="/ia-v1.js?v=ia19"></script>
+<script src="/ia-v1.js?v=ia20"></script>
 <script>
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.addEventListener('message',event=>{

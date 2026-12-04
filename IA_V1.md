@@ -186,3 +186,55 @@ B follows the same information architecture to keep More compact:
 - Individual favorite voice items should normally expand/play in place or return to original chat, rather than creating unnecessary extra page depth.
 
 Current UI Lab: `声音收藏` reuses Morrow's real Voice drawer; `通话记录` is an honest placeholder until the A-style call Adapter is implemented.
+
+## Third-level detail audit — IA v1.10
+
+### Rule
+
+A third-level page is justified only when one stable, identifiable content item needs substantial full-screen reading, listening, editing, or provenance/context. Category switching, filters, dates, tabs, and simple actions do not earn another page.
+
+### Third-level pages that should exist
+
+- Memory → 来时路 → Episode detail: full event narrative, views/significance, source/evidence drill-down.
+- Memory → 日记 → Diary entry: full diary text and entry-level actions/comments.
+- Memory → 夜记 → Night scene detail: novel-style intimate scene, metadata, and “回到当时 / 查看原场景”.
+- Memory → 信箱 → Letter reader: complete letter/note, unlock state, author/date.
+- More → 声音档案 → 通话记录 → Call Detail: continuous recording + original transcript + timestamps + recording-only/full-call delete actions.
+- More → Together → selected listening/music detail, if Together remains: the existing Morrow music detail is a justified content-detail surface.
+- More → Keepsake → Keepsake detail, only while Keepsake remains a retained feature: the existing detail has front/back, comments and source jump.
+- Settings → provider / MCP / assistant-prompt detail: already correctly modeled as level 3.
+
+### Do not create a third-level page by default
+
+- Recent: finish/edit inline or via a small sheet.
+- 关于我们: section/card expansion; provenance can be a drawer/sheet.
+- 拾光: lightweight card/detail expansion; “回到当时” can be an action rather than a full extra page.
+- 相册: full-screen image viewer + caption/info sheet, not a normal navigation page unless item metadata later becomes substantially richer.
+- Tide: date selection and symptom/intimacy editing stay inside the Tide page; settings/symptoms use sheets.
+- Alarm: list + edit/action sheet; no reminder-detail page.
+- 声音收藏: play/expand in place, show transcript/source badge, and optionally “回到当时”; no per-voice page.
+- Footprint: calendar/day filtering inline.
+- 私密手册: sections + item sheet by default; only introduce full detail if evidence/history becomes too large for a sheet.
+- Tool / Abstract: no new detail hierarchy; these are candidates to move under Settings / Developer.
+
+### Chat phone is not a page level
+
+The current B/UI Lab `phone` button is only a shell; its handler still has no real call runtime. Future behavior should reuse production A's proven pattern:
+
+1. tap phone in Chat;
+2. optional confirmation sheet;
+3. enter a transient full-screen Call Runtime overlay;
+4. allow minimize to a mini call bar while the media session remains alive;
+5. hang up and return to Chat;
+6. the finished call then appears under More → 声音档案 → 通话记录.
+
+The live call overlay is a transient runtime state, not a level-2/3 archive page.
+
+### Route hierarchy correction
+
+IA v1.10 also aligns browser/history semantics with the visual hierarchy:
+
+- main rooms = level 1;
+- Memory/More module pages and in-Memory sections = level 2;
+- content detail = level 3;
+- iOS/browser back should walk 3 → 2 → 1 → Home instead of jumping from a module directly to Home.

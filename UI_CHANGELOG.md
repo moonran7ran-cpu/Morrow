@@ -103,3 +103,12 @@ Memory was reworked after inspecting the live `rai-shared-memory` Supabase proje
 - Voice tab reuses the existing Morrow Voice drawer.
 - Calls tab is an explicit placeholder until the real call archive Adapter exists.
 - This follows production A's compact archive pattern and keeps More from growing one card per sound subtype.
+
+## IA v1.10 — audit third-level pages and align browser history
+
+- Audited every current Memory / More / Chat / Settings area for true third-level needs.
+- Kept third-level detail only for substantial content items (Episode, Diary, Night, Letter, Call Detail, selected Together/Keepsake details, Settings deep edit).
+- Explicitly rejected extra pages for lightweight lists/actions such as Recent, Tide, Alarm, voice favorites and Footprint.
+- Confirmed B's Chat phone button still has no call runtime; changed its placeholder copy to state that future phone behavior is a transient call state, not another navigation page.
+- Updated UI Lab routing so Memory/More child modules are actual level-2 history states; iOS/browser back can return to the correct parent instead of jumping to Home.
+- Memory in-view sections now get level-2 history entries and return correctly via browser/system back.

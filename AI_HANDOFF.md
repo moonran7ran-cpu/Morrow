@@ -106,3 +106,11 @@ More → 声音 has only `声音收藏` and `通话`. `声音收藏` is one UI a
 ## IA v1.9 — one Sound room, tabs inside
 
 Do not place separate `声音收藏` and `通话` cards in More. More owns one `声音档案` card. Inside that second-level page, use sibling tabs `声音收藏` / `通话记录`. Only a specific call may open third-level Call Detail. This mirrors the compact pattern already proven in production A and prevents More from becoming a feature dump.
+
+## IA v1.10 — third-level audit + real route depth
+
+Third-level pages are reserved for stable content items that need substantial full-screen detail. Required examples: Episode, Diary entry, Night scene, Letter reader, Call Detail, retained Together music detail, retained Keepsake detail, and Settings provider/MCP/prompt details. Recent/About/拾光/Album/Tide/Alarm/voice favorites/Footprint/private-playbook should use inline expansion, viewer, or sheets unless their content later proves too complex.
+
+Chat `phone` is not a navigation page. B currently has only a button shell. Future implementation should reuse A's call-confirm → full-screen call-overlay → optional mini-call → return-to-Chat pattern. Archived calls live separately in More → 声音档案.
+
+IA routes now encode Memory/More child modules as level 2 so system/browser back follows the same hierarchy shown in the UI.

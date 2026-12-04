@@ -36,12 +36,26 @@
     $$ia('#iaBottomNav button').forEach(button=>button.classList.toggle('active',button.dataset.iaView===name));
   }
   window.syncIaShell=function(name){
-    syncBottom(name);
+    const navName=['diary','notes'].includes(name)?'memory':['cycle','night'].includes(name)?'more':name;
+    syncBottom(navName);
     if(name==='home')void loadHomeIa();
-    if(name==='memory')queueMicrotask(()=>setIaMemorySection(localStorage.getItem('iaMemorySection')||'home'));
+    if(name==='memory')queueMicrotask(()=>{
+      const route=typeof currentAppRoute==='function'?currentAppRoute():null;
+      setIaMemorySection(route?.view==='memory'&&route?.memorySection?route.memorySection:(localStorage.getItem('iaMemorySection')||'home'));
+    });
   };
 
   function navigate(view,options={}){ if(typeof navigateMain==='function')navigateMain(view,options); }
+  function navigateChild(view,options={},parent=''){
+    const route=typeof currentAppRoute==='function'?currentAppRoute():null;
+    if(route?.level===1&&typeof showView==='function'&&typeof appRoute==='function'){
+      const destination=view==='night'?{tidyMode:options.tidyMode||'tool'}:{...options};
+      showView(view,destination);
+      history.pushState(appRoute(2,view,{...destination,parent:parent||route.view||''}),"");
+      return;
+    }
+    navigate(view,options);
+  }
 
   function initBottomNav(){
     $$ia('#iaBottomNav button').forEach(button=>button.addEventListener('click',()=>navigate(button.dataset.iaView)));
@@ -52,7 +66,7 @@
   function initMore(){
     $$ia('#view-more [data-more-view]').forEach(button=>button.addEventListener('click',()=>{
       const view=button.dataset.moreView,mode=button.dataset.moreMode;
-      navigate(view,mode?{tidyMode:mode}:{});
+      navigateChild(view,mode?{tidyMode:mode}:{},'more');
     }));
   }
 
@@ -87,9 +101,9 @@
     const note=document.createElement('div');note.className='ia-experiment-note';note.id='iaRecallNote';note.hidden=true;note.textContent='当前搜索先借 Morrow / Ombre 实验召回外壳预览。正式 B 接入 Supabase 后，搜索由 Recall index 提供，但只向生活界面展示可见的正式内容。';
     ombre.insertAdjacentElement('beforebegin',note);
 
-    $$ia('#iaMemoryHub [data-memory-section]').forEach(button=>button.addEventListener('click',()=>setIaMemorySection(button.dataset.memorySection)));
-    $$ia('#iaMemoryHub [data-memory-view]').forEach(button=>button.addEventListener('click',()=>navigate(button.dataset.memoryView)));
-    $ia('#iaMemorySearch')?.addEventListener('click',()=>setIaMemorySection('search'));
+    $$ia('#iaMemoryHub [data-memory-section]').forEach(button=>button.addEventListener('click',()=>openIaMemorySection(button.dataset.memorySection)));
+    $$ia('#iaMemoryHub [data-memory-view]').forEach(button=>button.addEventListener('click',()=>navigateChild(button.dataset.memoryView,{},'memory')));
+    $ia('#iaMemorySearch')?.addEventListener('click',()=>openIaMemorySection('search'));
   }
 
   function memoryDetailCopy(section){
@@ -101,6 +115,14 @@
       album:['相册','正式来源：album_items + private storage。Morrow Keepsake 不冒充正式 Album；以后可以复用它的视觉，但数据源要换成 Album。'],
     };
     return copies[section]||['Memory',''];
+  }
+
+  function openIaMemorySection(section){
+    setIaMemorySection(section);
+    const route=typeof currentAppRoute==='function'?currentAppRoute():null;
+    if(section!=='home'&&route?.view==='memory'&&route.level===1&&typeof appRoute==='function'){
+      history.pushState(appRoute(2,'memory',{memorySection:section,parent:'memory'}),"");
+    }
   }
 
   function setIaMemorySection(section){
@@ -132,10 +154,17 @@
     if(title)title.textContent=heading;
     detail.innerHTML=`<div class="ia-memory-status"><strong>${heading}</strong><p>${copy}</p><button type="button" class="ia-memory-return" id="iaMemoryReturn">返回 Memory</button></div>`;
     detail.hidden=false;
-    $ia('#iaMemoryReturn')?.addEventListener('click',()=>setIaMemorySection('home'));
+    $ia('#iaMemoryReturn')?.addEventListener('click',()=>{
+      const route=typeof currentAppRoute==='function'?currentAppRoute():null;
+      if(route?.view==='memory'&&route.level>1)history.back();else setIaMemorySection('home');
+    });
   }
 
   window.setIaMemorySection=setIaMemorySection;
+  addEventListener('popstate',event=>{
+    const route=event.state;
+    if(route?.nookRoute&&route.view==='memory')queueMicrotask(()=>setIaMemorySection(route.memorySection||'home'));
+  });
 
   function initChatDrawer(){}
 
