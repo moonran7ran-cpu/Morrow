@@ -3255,8 +3255,8 @@
       .moment-hit{padding:0 2px;border-radius:3px;background:color-mix(in srgb,var(--accent) 28%,transparent);color:inherit;box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 12%,transparent)}
     </style>
     <!-- UI Lab only: detached mock API -->
-  <script src="/mock-api.js"></script>
-  <link rel="stylesheet" href="/ia-v1.css">
+  <script src="/mock-api.js?v=memoryfix1"></script>
+  <link rel="stylesheet" href="/ia-v1.css?v=memoryfix1">
 </head>
 <body>
 
@@ -11060,7 +11060,7 @@ addEventListener("pointerdown",markNookActivity,{passive:true});
 addEventListener("keydown",markNookActivity,{passive:true});
 addEventListener("visibilitychange",()=>{if(!document.hidden)markNookActivity();});
 </script>
-<script src="/ia-v1.js"></script>
+<script src="/ia-v1.js?v=memoryfix1"></script>
 <script>
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.addEventListener('message',event=>{

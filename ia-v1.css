@@ -70,3 +70,5 @@ body:not(.in-chat) #chatHomeBtn{display:none;}
 #view-settings{padding-bottom:calc(100px + env(safe-area-inset-bottom));}
 #view-memory .mem-native-retired{display:none!important;}
 #mainNavPage .main-nav-footer,#mainNavPage #mainNavChatReturn{display:none!important;}
+/* Memory IA fix: old We/Inner switch is retired from the visible shell. */
+#view-memory #memoryNav{display:none!important;}

@@ -56,7 +56,7 @@
     if(path==="/api/study/handbook")return {content:""};
     if(path==="/api/alarms/settings")return {enabled:false};
     if(path.startsWith("/api/notes/calendar")||path.startsWith("/api/diary/calendar"))return {days:{}};
-    if(path==="/api/ombre-recall"||path.startsWith("/api/ombre-recall/"))return {enabled:false,cards:[],events:[],server_id:null};
+    if(path==="/api/ombre-recall"||path.startsWith("/api/ombre-recall/"))return {selected_server_id:0,servers:[],sync:null,cards:[],natural_recall:false,auto_sync:false,recent:[]};
     if(listPrefixes.some(p=>path===p||path.startsWith(p+"?")||path.startsWith(p+"/")))return [];
     return {};
   }

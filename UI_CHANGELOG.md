@@ -16,3 +16,11 @@ Architecture-only pass. Intentionally not a final visual design.
 - Back paths from Diary, Tide, Notes and Night/Tidy features return to More; Memory and Settings return Home.
 
 See `IA_V1.md` for the architecture contract.
+
+### Memory IA hotfix
+
+- Fixed an IA insertion bug that placed the new Memory tabs and overview inside Morrow's horizontal `.memory-context` header, causing the mobile layout to blow out.
+- New Memory navigation now sits below the header.
+- Hid the obsolete visible We / Inner switch.
+- `关于我们` now opens the stable companion Profile / relationship panel instead of Morrow's sidebar/greeting We settings.
+- `实验召回` now opens the existing Ombre recall panel.

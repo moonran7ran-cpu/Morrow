@@ -60,11 +60,12 @@
   }
 
   function ensureMemoryShell(){
-    const view=$ia('#view-memory'),oldNav=$ia('#memoryNav'),we=$ia('#memoryWePanel'),nook=$ia('#memoryNookPanel');
-    if(!view||!oldNav||!we||!nook||$ia('#iaMemoryTabs'))return;
+    const view=$ia('#view-memory'),shell=$ia('#view-memory .memory-shell'),context=$ia('#view-memory .memory-context');
+    const we=$ia('#memoryWePanel'),nook=$ia('#memoryNookPanel'),ombre=$ia('#memoryOmbrePanel');
+    if(!view||!shell||!context||!we||!nook||!ombre||$ia('#iaMemoryTabs'))return;
     const tabs=document.createElement('div');tabs.id='iaMemoryTabs';tabs.className='ia-memory-tabs';
     tabs.innerHTML=`<button type="button" data-ia-memory="overview">记忆</button><button type="button" data-ia-memory="about">关于我们</button><button type="button" data-ia-memory="recall">实验召回</button>`;
-    oldNav.insertAdjacentElement('afterend',tabs);
+    context.insertAdjacentElement('afterend',tabs);
     const overview=document.createElement('div');overview.id='iaMemoryOverview';overview.className='ia-memory-overview';
     overview.innerHTML=`
       <div class="ia-memory-status"><strong>正式 Memory 接口还没搬进 B</strong><p>这里先把房间分好，不伪造数据。等 Context / Recall 接入后，真实内容直接落到这些位置。</p></div>
@@ -75,24 +76,33 @@
         <div class="ia-memory-domain"><strong>Recall</strong><span>这一轮真正被取回并交给模型的记忆。</span></div>
       </div>`;
     tabs.insertAdjacentElement('afterend',overview);
-    we.classList.add('ia-memory-panel');nook.classList.add('ia-memory-panel');
-    const note=document.createElement('div');note.className='ia-experiment-note';note.textContent='这里保留 Morrow / Ombre 原有召回界面作实验工具，不把它当正式 Memory 主库。';
-    nook.insertAdjacentElement('beforebegin',note);note.id='iaRecallNote';
+    we.classList.add('ia-memory-panel');nook.classList.add('ia-memory-panel');ombre.classList.add('ia-memory-panel');
+    const note=document.createElement('div');note.className='ia-experiment-note';note.id='iaRecallNote';note.textContent='这里保留 Morrow / Ombre 原有召回界面作实验工具，不把它当正式 Memory 主库。';
+    ombre.insertAdjacentElement('beforebegin',note);
     $$ia('#iaMemoryTabs button').forEach(button=>button.addEventListener('click',()=>setIaMemorySection(button.dataset.iaMemory)));
   }
 
   function setIaMemorySection(section){
     ensureMemoryShell();
-    section=['overview','about','recall'].includes(section)?section:'overview';localStorage.setItem('iaMemorySection',section);
-    const overview=$ia('#iaMemoryOverview'),we=$ia('#memoryWePanel'),nook=$ia('#memoryNookPanel'),note=$ia('#iaRecallNote');
-    if(!overview||!we||!nook)return;
-    overview.hidden=section!=='overview';we.hidden=section!=='about';nook.hidden=section!=='recall';if(note)note.hidden=section!=='recall';
-    if(section==='about'&&typeof setMemoryMode==='function')setMemoryMode('we',true);
-    if(section==='recall'&&typeof setMemoryMode==='function')setMemoryMode('light',true);
-    // setMemoryMode toggles old panels; restore IA visibility after its loader starts.
-    overview.hidden=section!=='overview';we.hidden=section!=='about';nook.hidden=section!=='recall';if(note)note.hidden=section!=='recall';
+    section=['overview','about','recall'].includes(section)?section:'overview';
+    localStorage.setItem('iaMemorySection',section);
+    const overview=$ia('#iaMemoryOverview'),we=$ia('#memoryWePanel'),nook=$ia('#memoryNookPanel'),ombre=$ia('#memoryOmbrePanel'),note=$ia('#iaRecallNote');
+    if(!overview||!we||!nook||!ombre)return;
+    overview.hidden=section!=='overview';
+    we.hidden=true;
+    nook.hidden=section!=='about';
+    ombre.hidden=section!=='recall';
+    if(note)note.hidden=section!=='recall';
+    const title=$ia('#memoryModeTitle');
+    if(title)title.textContent=section==='overview'?'Memory':section==='about'?'About us':'Recall lab';
+    if(section==='about'){
+      memoryMode='light';localStorage.setItem('memoryMode','light');
+      void loadMemory().finally(()=>{we.hidden=true;nook.hidden=false;ombre.hidden=true;if(note)note.hidden=true;});
+    }
+    if(section==='recall')void loadOmbreMemory(false);
     $$ia('#iaMemoryTabs button').forEach(button=>button.classList.toggle('active',button.dataset.iaMemory===section));
   }
+
   window.setIaMemorySection=setIaMemorySection;
 
   function initChatDrawer(){
