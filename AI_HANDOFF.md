@@ -64,3 +64,9 @@ Use five stable top-level destinations:
 - Navigation works in mock preview.
 - No backend dependencies added.
 - Update `UI_CHANGELOG.md` with what moved where and what remains parked in More/Developer.
+
+## IA v1 is now implemented
+
+Before changing layout or styling, read `IA_V1.md`.
+
+From this point forward, visual redesign should treat the information architecture as fixed unless the owner explicitly asks to change it. You may restyle cards, typography, spacing, iconography, animation, responsive layout, and visual hierarchy. Do not add new top-level routes, fake feature buttons, mock model lists, fake calls, fake memory domains, or duplicate working Morrow functions.

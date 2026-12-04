@@ -3256,6 +3256,7 @@
     </style>
     <!-- UI Lab only: detached mock API -->
   <script src="/mock-api.js"></script>
+  <link rel="stylesheet" href="/ia-v1.css">
 </head>
 <body>
 
@@ -3309,6 +3310,33 @@
     <div class="desktop-paper-stage" aria-hidden="true"></div>
 
     <!-- 小窝 -->
+
+    <!-- IA v1: Home / life dashboard -->
+    <section class="view" id="view-home">
+      <div class="ia-shell-page">
+        <header class="ia-page-head">
+          <div><div class="ia-page-kicker">home</div><h1 class="ia-page-title">今天，我们在这里</h1><div class="ia-page-sub">首页只放现在最值得看见的东西。聊天、记忆和生活功能各自回自己的房间。</div></div>
+        </header>
+        <div class="ia-grid">
+          <section class="ia-card ia-primary-card">
+            <div class="ia-home-now"><div><div class="ia-home-clock" id="iaHomeClock">--:--</div><div class="ia-home-date" id="iaHomeDate"></div></div><div class="ia-pulse" id="iaHomePulse">正在读取今天的动静</div></div>
+            <div class="ia-actions">
+              <button class="ia-action primary" type="button" data-ia-go="chat"><strong>继续聊天</strong><span>回到我们正在说的话</span></button>
+              <button class="ia-action" type="button" data-ia-go="memory"><strong>Memory</strong><span>最近、长期记忆、来时路与 Recall</span></button>
+              <button class="ia-action" type="button" data-ia-go="more"><strong>More</strong><span>日记、Notes、Tide、声音和其他生活功能</span></button>
+              <button class="ia-action" type="button" data-ia-go="settings"><strong>Settings</strong><span>Morrow 原设置完整保留</span></button>
+            </div>
+          </section>
+        </div>
+        <div class="ia-section-title">最近</div>
+        <div class="ia-grid ia-mini-row">
+          <button class="ia-mini" type="button" data-ia-go="more"><strong>小纸条</strong><span id="iaHomeNote">读取中…</span></button>
+          <button class="ia-mini" type="button" data-ia-go="more"><strong>Journal</strong><span id="iaHomeDiary">读取中…</span></button>
+        </div>
+        <div class="ia-section-title">我们</div>
+        <div class="ia-grid"><section class="ia-card"><h3 id="iaTogether">我们的时间会放在这里。</h3><p>纪念日、主动消息、心潮和真正需要每天看见的生活卡片，以后都从 Home 往这里接，不再塞进 Chat 或 Settings。</p><div class="ia-status-line"><i class="ia-status-dot"></i><span>IA v1 只定房间，不伪造后端能力。</span></div></section></div>
+      </div>
+    </section>
 
     <!-- Cycle -->
     <section class="view" id="view-cycle">
@@ -3425,6 +3453,9 @@
     <section class="view" id="view-chat">
       <div class="chat-topbar">
         <div class="chat-left">
+          <button class="icon-btn" id="chatHomeBtn" type="button" aria-label="回到 Home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 11.2 12 4l8 7.2V20H5.5c-.8 0-1.5-.7-1.5-1.5v-7.3Z"/><path d="M9.5 20v-5.5h5V20"/></svg>
+          </button>
           <button class="icon-btn" id="chatBack" aria-label="Open navigation" aria-controls="mainNavPage" aria-expanded="false">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 6h16M4 12h12M4 18h16"/></svg>
           </button>
@@ -3708,7 +3739,7 @@
     <section class="view" id="view-night">
       <div class="tidy-shell">
         <div class="tidy-context">
-          <button class="tidy-menu-btn" id="tidyMenuBtn" type="button" aria-label="Open navigation" aria-controls="mainNavPage" aria-expanded="false">
+          <button class="tidy-menu-btn" id="tidyMenuBtn" type="button" aria-label="Back to More">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
               <path d="M5 7h14M5 12h10M5 17h7"/>
             </svg>
@@ -3804,6 +3835,29 @@
     </div>
 
     <!-- 设置 -->
+    <!-- IA v1: More / grouped secondary life features -->
+    <section class="view" id="view-more">
+      <div class="ia-shell-page">
+        <header class="ia-page-head"><div><div class="ia-page-kicker">more</div><h1 class="ia-page-title">生活里的其他房间</h1><div class="ia-page-sub">不知道最终放哪的功能先住 More，但必须分组，不让它变成第二个杂物首页。</div></div></header>
+        <section class="ia-more-group"><h2>记录与生活</h2><div class="ia-more-list">
+          <button class="ia-more-item" type="button" data-more-view="diary"><strong>Journal · Kept</strong><span>Morrow 原日记 / 留存记录。</span></button>
+          <button class="ia-more-item" type="button" data-more-view="notes"><strong>Notes</strong><span>留言墙和小纸条。</span></button>
+          <button class="ia-more-item" type="button" data-more-view="cycle"><strong>Tide</strong><span>周期、症状和生活记录。</span></button>
+          <button class="ia-more-item" type="button" data-more-view="night" data-more-mode="footprint"><strong>Room · Footprint</strong><span>Morrow 原独立小房间 / 足迹页。</span></button>
+        </div></section>
+        <section class="ia-more-group"><h2>声音与收藏</h2><div class="ia-more-list">
+          <button class="ia-more-item" type="button" data-more-view="night" data-more-mode="voice"><strong>Voice</strong><span>声音信和语音类内容。</span></button>
+          <button class="ia-more-item" type="button" data-more-view="night" data-more-mode="keepsake"><strong>Keepsake</strong><span>收藏下来的小东西。</span></button>
+          <button class="ia-more-item" type="button" data-more-view="night" data-more-mode="together"><strong>Together</strong><span>Morrow 原一起听 / 一起留存的内容。</span></button>
+          <button class="ia-more-item" type="button" data-more-view="night" data-more-mode="alarm"><strong>Alarm</strong><span>闹钟与提醒。</span></button>
+        </div></section>
+        <section class="ia-more-group"><h2>记录与工具</h2><div class="ia-more-list">
+          <button class="ia-more-item dev" type="button" data-more-view="night" data-more-mode="tool"><strong>Tool</strong><span>工具调用记录；以后可再判断是否下沉 Developer。</span></button>
+          <button class="ia-more-item dev" type="button" data-more-view="night" data-more-mode="summary"><strong>Abstract</strong><span>摘要 / Continuity 记录；当前先保留原功能。</span></button>
+        </div></section>
+      </div>
+    </section>
+
     <section class="view" id="view-settings">
       <!-- 入口列表 -->
       <div id="settings-home">
@@ -4377,6 +4431,14 @@
 
     </section>
 
+
+    <nav class="ia-bottom-nav" id="iaBottomNav" aria-label="Primary navigation">
+      <button type="button" data-ia-view="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11.2 12 4l8 7.2V20H5.5c-.8 0-1.5-.7-1.5-1.5v-7.3Z"/><path d="M9.5 20v-5.5h5V20"/></svg><span>Home</span></button>
+      <button type="button" data-ia-view="memory" aria-label="Memory"><svg viewBox="0 0 24 24"><path d="M6 4.5h12v15H6a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Z"/><path d="M8.5 8h6.5M8.5 12h5"/></svg><span>Memory</span></button>
+      <button type="button" data-ia-view="chat" aria-label="Chat"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 9 9 0 0 1-3.4-.7L4 20l1.2-4a7 7 0 0 1-1.2-4.5A7.5 7.5 0 0 1 12 4a7.5 7.5 0 0 1 8 7.5Z"/></svg><span>Chat</span></button>
+      <button type="button" data-ia-view="more" aria-label="More"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg><span>More</span></button>
+      <button type="button" data-ia-view="settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M18 6l-1.4 1.4M7.4 16.6 6 18"/></svg><span>Settings</span></button>
+    </nav>
 
     <aside class="main-nav-page" id="mainNavPage" role="dialog" aria-modal="true" aria-label="Navigation" aria-hidden="true" inert>
       <div class="main-nav-inner">
@@ -5182,7 +5244,7 @@ function renderMainNavigationIdentity(){
 }
 function syncDesktopNavigation(){
   const wide=window.matchMedia("(min-width:900px)").matches;
-  const fixed=wide&&document.querySelector(".view.active")?.id!=="view-settings";
+  const fixed=wide&&document.querySelector(".view.active")?.id==="view-chat";
   const page=$("#mainNavPage"),wasFixed=document.body.classList.contains("desktop-navigation");
   document.body.classList.toggle("desktop-navigation",fixed);
   if(fixed){
@@ -5217,7 +5279,7 @@ function syncMainNavigation(open){
     if(currentAppRoute()?.view==="night")setMainNavigationGroup(tidyNavigationGroup(tidyMode),true);
     renderMainNavigationIdentity();void loadTogetherDate().then(renderMainNavigationIdentity);
     refreshMainNavigationOverview();
-    requestAnimationFrame(()=>{if(page.classList.contains("open"))$('.nav-item[data-view="chat"]').focus({preventScroll:true});});
+    requestAnimationFrame(()=>{if(page.classList.contains("open")){const target=$("#iaChatQuickLinks .chat-drawer-item")||page.querySelector("button");target?.focus({preventScroll:true});}});
   }else{
     mainNavInert.forEach(element=>element.inert=false);mainNavInert=[];
     if(mainNavReturnFocus?.isConnected&&!mainNavReturnFocus.matches('input,textarea,[contenteditable]'))
@@ -5234,7 +5296,7 @@ function closeMainNavigation(){
   if(currentAppRoute()?.mainNav)history.back();else syncMainNavigation(false);
 }
 $("#mainNavChatReturn").onclick=()=>navigateMain("chat");
-$("#settingsNavBtn").onclick=()=>navigateMain("chat");
+$("#settingsNavBtn").onclick=()=>navigateMain("home");
 $("#mainNavPage").addEventListener("keydown",event=>{
   if(document.body.classList.contains("desktop-navigation"))return;
   if(event.key==="Escape"){event.preventDefault();closeMainNavigation();}
@@ -5248,7 +5310,7 @@ let mainNavTouch=null;
 $("#app").addEventListener("touchstart",event=>{
   mainNavTouch=null;if(event.touches.length!==1)return;
   const touch=event.touches[0],open=$("#mainNavPage").classList.contains("open"),route=currentAppRoute();
-  if(open||(touch.clientX<22&&route?.level<=1&&!route.drawer&&!route.overlay&&event.target.closest(".view")&&
+  if(open||(document.body.classList.contains("in-chat")&&touch.clientX<22&&route?.level<=1&&!route.drawer&&!route.overlay&&event.target.closest(".view")&&
     !event.target.closest("input,textarea,[contenteditable]")))
     mainNavTouch={x:touch.clientX,y:touch.clientY,open};
 },{passive:true});
@@ -5272,17 +5334,18 @@ function syncMainNavigationSelection(name){
   });
 }
 function showView(name,options={}){
-  if(name==="home")name="chat";
   if(name!=="chat")hideTodos();
   if(name!=="chat"&&typeof KEEPSAKE_SELECTING!=="undefined"&&KEEPSAKE_SELECTING)stopKeepsakeSelection();
   $$(".view").forEach(v=>v.classList.remove("active"));
   $("#view-"+name).classList.add("active");
   syncMainNavigationSelection(name);
+  document.body.classList.toggle("in-home",name==="home");
   document.body.classList.toggle("in-chat",name==="chat");
   document.body.classList.toggle("in-cycle",name==="cycle");
   document.body.classList.toggle("in-diary",name==="diary");
   document.body.classList.toggle("in-night",name==="night");
   document.body.classList.toggle("in-notes",name==="notes");
+  document.body.classList.toggle("in-more",name==="more");
   let ready=Promise.resolve();
   if(name==="notes")ready=loadNotes("");
   if(name==="cycle")loadCycle();
@@ -5292,6 +5355,7 @@ function showView(name,options={}){
   if(name==="memory")loadMemory();
   if(name==="night")ready=loadNight(options.tidyMode);
   if(name==="settings")loadSettings();
+  if(typeof syncIaShell==="function")syncIaShell(name);
   syncSystemBars(document.documentElement.getAttribute("data-theme")||"paper");
   if(typeof syncDesktopNavigation==="function")syncDesktopNavigation();
   if(name==="diary"&&typeof syncDiaryComposePosition==="function")requestAnimationFrame(syncDiaryComposePosition);
@@ -5299,13 +5363,13 @@ function showView(name,options={}){
 }
 const APP_ROUTE_MARKER="nookRoute";
 let pendingRootView=null;
-function appRoute(level=0,view="chat",extra={}){
+function appRoute(level=0,view="home",extra={}){
   return {[APP_ROUTE_MARKER]:true,level,view,...extra};
 }
 function currentAppRoute(){return history.state?.[APP_ROUTE_MARKER]?history.state:null;}
 function initAppNavigation(){history.replaceState(appRoute(),"");}
 function applyAppRoute(route){
-  const view=route?.view==="home"?"chat":route?.view||"chat";
+  const view=route?.view||"home";
   if(route?.detail?.type!=="assistant-prompt")hideAssistPrompt();
   const activeView=document.querySelector(".view.active")?.id?.replace("view-","");
   if(activeView!==view||(view==="night"&&route.tidyMode&&route.tidyMode!==tidyMode))showView(view,route);
@@ -5323,11 +5387,10 @@ function applyAppRoute(route){
   }
 }
 function navigateMain(name,options={}){
-  if(name==="home")name="chat";
   const route=currentAppRoute()||appRoute();
   if(route.mainNav){mainNavTarget={name,options};closeMainNavigation();return;}
-  if(name==="chat"){
-    if(route.level>0)history.go(-route.level);else showView("chat");
+  if(name==="home"){
+    if(route.level>0)history.go(-route.level);else showView("home");
     return;
   }
   const destination=name==="night"?{tidyMode:options.tidyMode||tidyMode}:{};
@@ -5399,8 +5462,8 @@ $$(".nav-item").forEach(n=>n.addEventListener("click",()=>{
   navigateMain(n.dataset.view,n.dataset.mode?{tidyMode:n.dataset.mode}:{});
 }));
 $("#chatBack").onclick=openMainNavigation;
-$("#cycleBack").onclick=()=>navigateMain("chat");
-$("#diaryBack").onclick=()=>navigateMain("chat");
+$("#cycleBack").onclick=()=>navigateMain("more");
+$("#diaryBack").onclick=()=>navigateMain("more");
 
 /* ---------- auth ---------- */
 const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -5427,14 +5490,14 @@ async function enterApp(fromLogin=false){
   $("#app").style.display="block";
   initAppNavigation();
   suppressChatAutofocus=true;
-  const chatReady=showView("chat");suppressChatAutofocus=false;
+  const homeReady=showView("home");suppressChatAutofocus=false;
   loadProviders();startProactivePolling();void loadTogetherDate();
   if(fromLogin){
-    await Promise.all([settleCore(chatReady),pause(reducedMotion?0:1120)]);
+    await Promise.all([settleCore(homeReady),pause(reducedMotion?0:1120)]);
     const login=$("#login");login.classList.add("leaving");
     setTimeout(()=>{login.style.display="none";login.classList.remove("success","leaving");},reducedMotion?0:360);
   }else{
-    await settleCore(chatReady);await dismissBoot();
+    await settleCore(homeReady);await dismissBoot();
   }
   void openPushDestination();
 }
@@ -6361,7 +6424,7 @@ function setWallCalendar(on){
   $("#wallCalendar").hidden=!on;$("#wallCal").classList.toggle("on",on);
   $("#wallCal").setAttribute("aria-expanded",String(on));
 }
-$("#wallClose").onclick=()=>navigateMain("chat");
+$("#wallClose").onclick=()=>navigateMain("more");
 $("#wallCal").onclick=async e=>{e.stopPropagation();const opening=$("#wallCalendar").hidden;setWallCalendar(opening);if(opening)await loadWallCalendar();};
 $("#wallCalendar").onclick=e=>e.stopPropagation();
 $("#wallCalendarPrev").onclick=()=>{wallCalendarMonth=new Date(wallCalendarMonth.getFullYear(),wallCalendarMonth.getMonth()-1,1);loadWallCalendar();};
@@ -8579,7 +8642,7 @@ async function loadOmbreMemory(check=true){
   try{if(check)await api("/api/ombre-recall/auto-check",{method:"POST"});const r=await api("/api/ombre-recall"),data=await r.json();if(!r.ok)throw new Error(data.error||"读取失败");OMBRE_LIBRARY=data;renderOmbreServers();renderOmbreStatus();renderOmbreCards();}
   catch(error){$("#ombreCards").innerHTML='<div class="ombre-library-empty">暂时没能打开 Ombre 卡片。</div>';toast(error.message||"读取失败");}
 }
-$("#memoryMenuBtn").onclick=()=>navigateMain("chat");
+$("#memoryMenuBtn").onclick=()=>navigateMain("home");
 $$("#memoryNav button").forEach(button=>button.onclick=()=>setMemoryMode(button.dataset.memoryMode));
 $("#memoryNav").addEventListener("keydown",event=>{
   if(!["ArrowLeft","ArrowRight","Home","End"].includes(event.key))return;
@@ -9789,7 +9852,7 @@ async function loadSummaryLogs(){
     box.appendChild(d);
   });
 }
-$("#tidyMenuBtn").onclick=openMainNavigation;
+$("#tidyMenuBtn").onclick=()=>navigateMain("more");
 function openAssistPrompt(key,recordHistory=true){
   const cfg=ASSISTANTS[key];if(!cfg)return;
   editingAssistPrompt=key;
@@ -10997,6 +11060,7 @@ addEventListener("pointerdown",markNookActivity,{passive:true});
 addEventListener("keydown",markNookActivity,{passive:true});
 addEventListener("visibilitychange",()=>{if(!document.hidden)markNookActivity();});
 </script>
+<script src="/ia-v1.js"></script>
 <script>
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.addEventListener('message',event=>{
