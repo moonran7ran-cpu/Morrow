@@ -106,6 +106,78 @@
     $ia('#iaMemorySearch')?.addEventListener('click',()=>openIaMemorySection('search'));
   }
 
+
+  const IA_RECENT_KEY='morrowUiLabRecentV1';
+  const IA_RECENT_SEED=[
+    {id:'sample-plan',category:'计划',content:'样板：未完成的计划会一直留在上面。',done:false,createdAt:'2026-12-04T08:00:00+09:00'},
+    {id:'sample-promise',category:'约定',content:'样板：点左边圆圈，完成后会自动沉到下面。',done:false,createdAt:'2026-12-04T08:10:00+09:00'},
+    {id:'sample-body',category:'身体',content:'样板：身体类 Recent 也能就地完成，不需要详情页。',done:false,createdAt:'2026-12-04T08:20:00+09:00'},
+    {id:'sample-done',category:'想做的事',content:'样板：已经完成的事会留在折叠历史里。',done:true,doneAt:'2026-12-04T08:30:00+09:00',createdAt:'2026-12-04T07:50:00+09:00'}
+  ];
+  let iaRecentDoneOpen=false;
+  function loadIaRecentItems(){
+    try{
+      const raw=localStorage.getItem(IA_RECENT_KEY);
+      if(!raw)return IA_RECENT_SEED.map(item=>({...item}));
+      const parsed=JSON.parse(raw);return Array.isArray(parsed)?parsed:IA_RECENT_SEED.map(item=>({...item}));
+    }catch{return IA_RECENT_SEED.map(item=>({...item}));}
+  }
+  function saveIaRecentItems(items){localStorage.setItem(IA_RECENT_KEY,JSON.stringify(items));}
+  function recentTimeLabel(value){
+    if(!value)return '';
+    const date=new Date(value);if(Number.isNaN(date.getTime()))return '';
+    return date.toLocaleDateString('zh-CN',{month:'numeric',day:'numeric'});
+  }
+  async function deleteIaRecentItem(item){
+    const ok=typeof bubbleConfirm==='function'
+      ?await bubbleConfirm({title:'删掉这件最近的事？',message:item.content||'',note:'这是 UI Lab 样板状态。正式接入后，删除会和“已完成”分开处理。',cancelText:'先留着',confirmText:'删除',danger:true})
+      :window.confirm('删掉这件最近的事？');
+    if(!ok)return;
+    saveIaRecentItems(loadIaRecentItems().filter(value=>value.id!==item.id));
+    renderIaRecent();
+  }
+  function recentRow(item){
+    const row=document.createElement('article');row.className='ia-recent-row'+(item.done?' done':'');row.dataset.recentId=item.id;
+    const toggle=document.createElement('button');toggle.type='button';toggle.className='ia-recent-check';toggle.setAttribute('aria-label',item.done?'恢复为未完成':'标记已完成');toggle.innerHTML=item.done?'✓':'';
+    const copy=document.createElement('div');copy.className='ia-recent-copy';
+    const meta=document.createElement('div');meta.className='ia-recent-meta';
+    const category=document.createElement('span');category.textContent=item.category||'最近';
+    const time=document.createElement('time');time.textContent=recentTimeLabel(item.doneAt||item.createdAt);
+    meta.append(category,time);
+    const content=document.createElement('div');content.className='ia-recent-text';content.textContent=item.content||'';
+    copy.append(meta,content);
+    const menu=document.createElement('div');menu.className='ia-recent-menu';
+    const more=document.createElement('button');more.type='button';more.className='ia-recent-more';more.setAttribute('aria-label','更多操作');more.textContent='···';
+    const remove=document.createElement('button');remove.type='button';remove.className='ia-recent-delete';remove.hidden=true;remove.textContent='删除';
+    more.onclick=()=>{remove.hidden=!remove.hidden;more.setAttribute('aria-expanded',String(!remove.hidden));};
+    remove.onclick=()=>void deleteIaRecentItem(item);
+    menu.append(more,remove);row.append(toggle,copy,menu);
+    toggle.onclick=()=>{
+      const items=loadIaRecentItems();const current=items.find(value=>value.id===item.id);if(!current)return;
+      current.done=!current.done;current.doneAt=current.done?new Date().toISOString():null;saveIaRecentItems(items);
+      row.classList.add('moving');setTimeout(renderIaRecent,160);
+    };
+    return row;
+  }
+  function renderIaRecent(){
+    const detail=$ia('#iaMemoryDetail');if(!detail)return;
+    const items=loadIaRecentItems();const open=items.filter(item=>!item.done),done=items.filter(item=>item.done).sort((a,b)=>Date.parse(b.doneAt||0)-Date.parse(a.doneAt||0));
+    detail.innerHTML='';
+    const page=document.createElement('section');page.className='ia-recent-page';
+    page.innerHTML=`<div class="ia-recent-head"><div><strong>最近的事</strong><span>做完就让它退下去；删除和完成是两回事。</span></div><small>UI Lab 样板数据 · 正式接入 recent_state</small></div>`;
+    const openList=document.createElement('div');openList.className='ia-recent-list open';
+    if(open.length)open.forEach(item=>openList.append(recentRow(item)));
+    else openList.innerHTML='<div class="ia-recent-empty">眼前暂时没有没做完的事。</div>';
+    page.append(openList);
+    const doneToggle=document.createElement('button');doneToggle.type='button';doneToggle.className='ia-recent-done-toggle';doneToggle.setAttribute('aria-expanded',String(iaRecentDoneOpen));doneToggle.innerHTML=`<span>已完成 ${done.length}</span><b>${iaRecentDoneOpen?'⌃':'⌄'}</b>`;
+    const doneList=document.createElement('div');doneList.className='ia-recent-list completed';doneList.hidden=!iaRecentDoneOpen;
+    if(done.length)done.forEach(item=>doneList.append(recentRow(item)));else doneList.innerHTML='<div class="ia-recent-empty">还没有完成记录。</div>';
+    doneToggle.onclick=()=>{iaRecentDoneOpen=!iaRecentDoneOpen;renderIaRecent();};
+    page.append(doneToggle,doneList);
+    const foot=document.createElement('div');foot.className='ia-recent-foot';foot.innerHTML='<span>完成 → 写入 is_done / done_at 后沉入历史</span><span>删除 → 独立删除动作，不拿“完成”冒充删除</span>';
+    page.append(foot);detail.append(page);detail.hidden=false;
+  }
+
   function memoryDetailCopy(section){
     const copies={
       recent:['最近的事','正式来源：recent_state。默认只看未完成；已完成可在历史里展开，不删除。'],
@@ -149,6 +221,11 @@
     if(section==='search'){
       if(title)title.textContent='搜索记忆';
       ombre.hidden=false;if(note)note.hidden=false;void loadOmbreMemory(false);return;
+    }
+    if(section==='recent'){
+      if(title)title.textContent='最近的事';
+      renderIaRecent();
+      return;
     }
     const [heading,copy]=memoryDetailCopy(section);
     if(title)title.textContent=heading;

@@ -238,3 +238,24 @@ IA v1.10 also aligns browser/history semantics with the visual hierarchy:
 - Memory/More module pages and in-Memory sections = level 2;
 - content detail = level 3;
 - iOS/browser back should walk 3 → 2 → 1 → Home instead of jumping from a module directly to Home.
+
+## Actionable Recent — IA v1.11
+
+`Memory → 最近的事` is now a working interaction prototype rather than a prose placeholder.
+
+Interaction contract:
+- unfinished items stay in the primary list;
+- tapping the leading check control marks an item complete and immediately moves it into the collapsed `已完成` history;
+- completed items can be restored to unfinished state from the same control;
+- delete is a separate action behind the row menu and must never be conflated with completion;
+- no per-item third-level page is introduced for ordinary Recent items.
+
+Formal-data mapping when the Adapter is connected:
+- completion → update `recent_state.is_done = true` and set `done_at` (optionally `done_note` when later needed);
+- restore → clear completion state according to the formal write contract;
+- delete → separate explicit delete/archive semantics, never implemented by pretending the item was completed.
+
+UI Lab safety:
+- the current prototype uses local UI Lab state / seeded sample rows only;
+- it does not read from or write to production Supabase;
+- the page visibly labels itself as sample data until the formal Recent Adapter is connected.

@@ -114,3 +114,7 @@ Third-level pages are reserved for stable content items that need substantial fu
 Chat `phone` is not a navigation page. B currently has only a button shell. Future implementation should reuse A's call-confirm → full-screen call-overlay → optional mini-call → return-to-Chat pattern. Archived calls live separately in More → 声音档案.
 
 IA routes now encode Memory/More child modules as level 2 so system/browser back follows the same hierarchy shown in the UI.
+
+## IA v1.11 — Recent acts in place
+
+`Memory → 最近的事` is an actionable second-level prototype. Complete/restored items move between unfinished and collapsed completed sections in place; delete is a separate row action. Do not create a Recent item detail page for these ordinary actions. UI Lab uses local seeded state only; production Supabase remains untouched until a formal Recent Adapter is implemented.

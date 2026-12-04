@@ -112,3 +112,12 @@ Memory was reworked after inspecting the live `rai-shared-memory` Supabase proje
 - Confirmed B's Chat phone button still has no call runtime; changed its placeholder copy to state that future phone behavior is a transient call state, not another navigation page.
 - Updated UI Lab routing so Memory/More child modules are actual level-2 history states; iOS/browser back can return to the correct parent instead of jumping to Home.
 - Memory in-view sections now get level-2 history entries and return correctly via browser/system back.
+
+## IA v1.11 — make Recent interactive without a third-level page
+
+- Replaced the Recent prose placeholder with an actionable list prototype.
+- Tap the leading circle to complete; the row fades/moves into collapsed completed history.
+- Completed rows can be restored.
+- `···` exposes a separate delete action with confirmation.
+- Added clear UI Lab / formal `recent_state` data-source labeling.
+- No production Supabase read/write was added.
